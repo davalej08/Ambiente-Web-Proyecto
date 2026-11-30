@@ -70,7 +70,7 @@ if (!isset($favoritosIds)) {
 
 if (!isset($filtrosCatalogo)) {
     $filtrosCatalogo = [
-        'todos'      => 'Todos los productos',
+        'todos'      => t('vit.todos_productos'),
         'grano'      => 'Grano & molido',
         'regalo'     => 'Ediciones y regalos',
         'accesorios' => 'Accesorios',
@@ -94,10 +94,10 @@ require __DIR__ . '/../general/header.php';
 
 <main id="contenido" class="contenedor vitrina-publica">
 
-    <nav class="migas" aria-label="Ruta de navegación">
+    <nav class="migas" aria-label="<?php echo e(t('vit.ruta_de_navegacion')); ?>">
         <a href="<?php echo e(ruta('catalogo')); ?>">Ventica</a>
         <?php echo icono('derecha'); ?>
-        <a href="<?php echo e(ruta('catalogo') . '?provincia=' . urlencode($emprendimiento['provincia'])); ?>">Emprendimientos <?php echo e($emprendimiento['provincia']); ?></a>
+        <a href="<?php echo e(ruta('catalogo') . '?provincia=' . urlencode($emprendimiento['provincia'])); ?>"><?php echo e(t('vit.emprendimientos')); ?> <?php echo e($emprendimiento['provincia']); ?></a>
         <?php echo icono('derecha'); ?>
         <span aria-current="page"><?php echo e($emprendimiento['nombre']); ?></span>
     </nav>
@@ -135,35 +135,35 @@ require __DIR__ . '/../general/header.php';
 
             <div class="portada__acciones">
                 <a class="btn btn--primario" href="https://wa.me/<?php echo e($telefonoWhatsapp); ?>" target="_blank" rel="noopener">
-                    <?php echo icono('mensaje'); ?> Contactar por WhatsApp
+                    <?php echo icono('mensaje'); ?> <?php echo e(t('vit.contactar_por_whatsapp')); ?>
                 </a>
-                <button class="btn btn--borde" type="button" id="compartirVitrina"><?php echo icono('compartir'); ?> Compartir</button>
+                <button class="btn btn--borde" type="button" id="compartirVitrina"><?php echo icono('compartir'); ?> <?php echo e(t('vit.compartir')); ?></button>
             </div>
         </div>
 
         <ul class="datos-vitrina">
             <li>
                 <span class="datos-vitrina__icono"><?php echo icono('estrella'); ?></span>
-                <span><strong><?php echo e(number_format($emprendimiento['calificacion'], 1)); ?> / 5.0</strong> <small>(<?php echo (int) $emprendimiento['total_resenas']; ?> reseñas) Reputación Pura Vida</small></span>
+                <span><strong><?php echo e(number_format($emprendimiento['calificacion'], 1)); ?> / 5.0</strong> <small>(<?php echo (int) $emprendimiento['total_resenas']; ?> <?php echo e(t('vit.resenas_reputacion_pura_vida')); ?></small></span>
             </li>
             <li>
                 <span class="datos-vitrina__icono"><?php echo icono('camion'); ?></span>
-                <span><strong>Correos de Costa Rica</strong> <small>24 a 48 h a cualquier cantón</small></span>
+                <span><strong><?php echo e(t('vit.correos_de_costa_rica')); ?></strong> <small><?php echo e(t('vit.24_a_48_h')); ?></small></span>
             </li>
             <li>
                 <span class="datos-vitrina__icono"><?php echo icono('celular'); ?></span>
-                <span><strong>SINPE al +506 <?php echo e($emprendimiento['telefono']); ?></strong> <small>A nombre de <?php echo e($emprendimiento['nombre']); ?></small></span>
+                <span><strong><?php echo e(t('vit.sinpe_al_506')); ?> <?php echo e($emprendimiento['telefono']); ?></strong> <small><?php echo e(t('comun.a_nombre_de')); ?> <?php echo e($emprendimiento['nombre']); ?></small></span>
             </li>
             <li>
                 <span class="datos-vitrina__icono"><?php echo icono('trato'); ?></span>
-                <span><strong>0% comisiones abusivas</strong> <small>100% de tu pago va al productor</small></span>
+                <span><strong><?php echo e(t('vit.0_comisiones_abusivas')); ?></strong> <small><?php echo e(t('vit.100_de_tu_pago')); ?></small></span>
             </li>
         </ul>
     </section>
 
     <!-- ===== Historia ===== -->
     <section class="historia tarjeta">
-        <p class="sobretitulo"><?php echo icono('casa'); ?> Nuestra historia familiar</p>
+        <p class="sobretitulo"><?php echo icono('casa'); ?> <?php echo e(t('vit.nuestra_historia_familiar')); ?></p>
         <h2><?php echo e($emprendimiento['historia_titulo']); ?></h2>
         <p class="historia__texto"><?php echo e($emprendimiento['historia']); ?></p>
         <ul class="historia__sellos">
@@ -177,10 +177,10 @@ require __DIR__ . '/../general/header.php';
     <section class="catalogo-vitrina" aria-labelledby="tituloCatalogo">
         <div class="catalogo-vitrina__cabecera">
             <div>
-                <p class="sobretitulo"><span class="punto"></span> Cosechas y ediciones limitadas</p>
-                <h2 class="titulo-seccion" id="tituloCatalogo">Catálogo de la finca</h2>
+                <p class="sobretitulo"><span class="punto"></span> <?php echo e(t('vit.cosechas_y_ediciones_limitadas')); ?></p>
+                <h2 class="titulo-seccion" id="tituloCatalogo"><?php echo e(t('vit.catalogo_de_la_finca')); ?></h2>
             </div>
-            <div class="filtros-vitrina" role="group" aria-label="Filtrar productos">
+            <div class="filtros-vitrina" role="group" aria-label="<?php echo e(t('vit.filtrar_productos')); ?>">
                 <?php foreach ($filtrosCatalogo as $clave => $texto): ?>
                     <button class="chip chip-filtro <?php echo $clave === 'todos' ? 'es-activo' : ''; ?>" type="button" data-filtro="<?php echo e($clave); ?>">
                         <?php echo e($texto); ?>
@@ -199,7 +199,7 @@ require __DIR__ . '/../general/header.php';
                             <div class="producto__etiquetas">
                                 <span class="producto__etiqueta"><?php echo e($producto['etiqueta']); ?></span>
                                 <?php if ($producto['sinpe']): ?>
-                                    <span class="producto__sinpe"><?php echo icono('check'); ?> SINPE inmediato</span>
+                                    <span class="producto__sinpe"><?php echo icono('check'); ?> <?php echo e(t('vit.sinpe_inmediato')); ?></span>
                                 <?php endif; ?>
                             </div>
                             <form class="producto__favorito-form" method="post" action="<?php echo e(ruta('favoritos/alternar')); ?>">
@@ -221,13 +221,13 @@ require __DIR__ . '/../general/header.php';
                             <p class="producto__emprendimiento"><?php echo e($producto['nota']); ?></p>
 
                             <div class="producto__pie">
-                                <p class="producto__precio"><small>Precio</small> <?php echo colones($producto['precio']); ?></p>
+                                <p class="producto__precio"><small><?php echo e(t('comun.precio')); ?></small> <?php echo colones($producto['precio']); ?></p>
                                 <form method="post" action="<?php echo e(ruta('carrito/agregar')); ?>">
                                     <input type="hidden" name="csrf_token" value="<?php echo e(valor($_SESSION, 'csrf_token', '')); ?>">
                                     <input type="hidden" name="id_producto" value="<?php echo (int) $producto['id']; ?>">
                                     <input type="hidden" name="cantidad" value="1">
                                     <button class="btn btn--oscuro btn--sm" type="submit" aria-label="Pedir <?php echo e($producto['nombre']); ?>">
-                                        <?php echo icono('bolsa'); ?> Pedir
+                                        <?php echo icono('bolsa'); ?> <?php echo e(t('comun.pedir')); ?>
                                     </button>
                                 </form>
                             </div>
@@ -236,7 +236,7 @@ require __DIR__ . '/../general/header.php';
                 </li>
             <?php endforeach; ?>
         </ul>
-        <p class="sin-coincidencias" id="sinCoincidencias" hidden>No hay productos en esta categoría por ahora.</p>
+        <p class="sin-coincidencias" id="sinCoincidencias" hidden><?php echo e(t('vit.no_hay_productos_en')); ?></p>
     </section>
 
     <!-- ===== Condiciones ===== -->
@@ -244,26 +244,26 @@ require __DIR__ . '/../general/header.php';
         <header class="condiciones__cabecera">
             <span class="condiciones__icono"><?php echo icono('escudo'); ?></span>
             <div>
-                <h2 id="tituloCondiciones">Condiciones claras de pago y entrega nacional</h2>
-                <p>Comprás con la garantía comunitaria de Ventica y recibís directo en tu casa.</p>
+                <h2 id="tituloCondiciones"><?php echo e(t('vit.condiciones_claras_de_pago')); ?></h2>
+                <p><?php echo e(t('vit.compras_con_la_garantia')); ?></p>
             </div>
         </header>
 
         <div class="condiciones__columnas">
             <div class="condiciones__bloque">
-                <h3><?php echo icono('tarjeta'); ?> Formas de pago aceptadas</h3>
+                <h3><?php echo icono('tarjeta'); ?> <?php echo e(t('vit.formas_de_pago_aceptadas')); ?></h3>
                 <ul>
-                    <li><?php echo icono('celular'); ?> <span><strong>SINPE Móvil inmediato (recomendado)</strong> Transferencia directa sin recargos ni comisiones intermediarias.</span></li>
-                    <li><?php echo icono('tarjeta'); ?> <span><strong>Tarjetas de débito / crédito</strong> Visa y Mastercard emitidas por bancos costarricenses.</span></li>
-                    <li><?php echo icono('efectivo'); ?> <span><strong>Efectivo contra entrega (GAM)</strong> Para entregas por mensajero en San José, Cartago, Alajuela y Heredia.</span></li>
+                    <li><?php echo icono('celular'); ?> <span><strong><?php echo e(t('vit.sinpe_movil_inmediato_recomendado')); ?></strong> <?php echo e(t('vit.transferencia_directa_sin_recargos')); ?></span></li>
+                    <li><?php echo icono('tarjeta'); ?> <span><strong><?php echo e(t('vit.tarjetas_de_debito_credito')); ?></strong> <?php echo e(t('vit.visa_y_mastercard_emitidas')); ?></span></li>
+                    <li><?php echo icono('efectivo'); ?> <span><strong><?php echo e(t('vit.efectivo_contra_entrega_gam')); ?></strong> <?php echo e(t('vit.para_entregas_por_mensajero')); ?></span></li>
                 </ul>
             </div>
             <div class="condiciones__bloque">
-                <h3><?php echo icono('camion'); ?> Cobertura de entrega y tiempos</h3>
+                <h3><?php echo icono('camion'); ?> <?php echo e(t('vit.cobertura_de_entrega_y')); ?></h3>
                 <ul>
-                    <li><?php echo icono('caja'); ?> <span><strong>Correos de Costa Rica (todo el país)</strong> Tarifa plana de ₡2,400. Entregas en 24 a 48 horas hábiles.</span></li>
-                    <li><?php echo icono('rayo'); ?> <span><strong>Mensajería express GAM</strong> Entregas el mismo día o al día siguiente coordinadas por WhatsApp.</span></li>
-                    <li><?php echo icono('hoja'); ?> <span><strong>Empaque 100% biodegradable</strong> Bolsas compostables con válvula y sello de frescura.</span></li>
+                    <li><?php echo icono('caja'); ?> <span><strong><?php echo e(t('vit.correos_de_costa_rica_2')); ?></strong> <?php echo e(t('vit.tarifa_plana_de_2')); ?></span></li>
+                    <li><?php echo icono('rayo'); ?> <span><strong><?php echo e(t('vit.mensajeria_express_gam')); ?></strong> <?php echo e(t('vit.entregas_el_mismo_dia')); ?></span></li>
+                    <li><?php echo icono('hoja'); ?> <span><strong><?php echo e(t('vit.empaque_100_biodegradable')); ?></strong> <?php echo e(t('vit.bolsas_compostables_con_valvula')); ?></span></li>
                 </ul>
             </div>
         </div>
@@ -273,18 +273,18 @@ require __DIR__ . '/../general/header.php';
     <section class="resenas" aria-labelledby="tituloResenas">
         <div class="catalogo-vitrina__cabecera">
             <div>
-                <p class="sobretitulo"><?php echo icono('mensaje'); ?> Experiencias Pura Vida</p>
-                <h2 class="titulo-seccion" id="tituloResenas">Lo que dicen compradores ticos</h2>
+                <p class="sobretitulo"><?php echo icono('mensaje'); ?> <?php echo e(t('vit.experiencias_pura_vida')); ?></p>
+                <h2 class="titulo-seccion" id="tituloResenas"><?php echo e(t('vit.lo_que_dicen_compradores')); ?></h2>
             </div>
             <p class="resenas__promedio">
                 <span class="estrellas" aria-hidden="true"><?php echo str_repeat(icono('estrella'), 5); ?></span>
-                <strong><?php echo e(number_format($emprendimiento['calificacion'], 1)); ?> promedio</strong>
-                <small>• <?php echo (int) $emprendimiento['total_resenas']; ?> valoraciones</small>
+                <strong><?php echo e(number_format($emprendimiento['calificacion'], 1)); ?> <?php echo e(t('vit.promedio')); ?></strong>
+                <small>• <?php echo (int) $emprendimiento['total_resenas']; ?> <?php echo e(t('vit.valoraciones')); ?></small>
             </p>
         </div>
 
         <?php if (count($resenas) === 0): ?>
-            <p class="sin-coincidencias">Todavía no hay reseñas. ¡Sé la primera persona en comprar y contar tu experiencia!</p>
+            <p class="sin-coincidencias"><?php echo e(t('vit.todavia_no_hay_resenas')); ?></p>
         <?php endif; ?>
 
         <ul class="resenas__lista">
@@ -303,7 +303,7 @@ require __DIR__ . '/../general/header.php';
                         <span class="resena__avatar"><?php echo e($resena['iniciales']); ?></span>
                         <span>
                             <strong><?php echo e($resena['autor']); ?></strong>
-                            <small><?php echo e($resena['lugar']); ?> • Comprador verificado</small>
+                            <small><?php echo e($resena['lugar']); ?> <?php echo e(t('vit.comprador_verificado')); ?></small>
                         </span>
                     </div>
                 </li>

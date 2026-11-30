@@ -32,9 +32,6 @@ $enlaces = [
     'categorias' => ['texto' => t('nav.categorias'), 'url' => ruta('') . '#categorias'],
     'historias'  => ['texto' => t('nav.historias'),  'url' => ruta('historias')],
 ];
-
-// Selector de idioma (HU-08)
-$idiomas = ['es' => 'ES', 'en' => 'EN'];
 ?>
 <header class="navbar">
     <div class="contenedor navbar__contenido">
@@ -60,12 +57,7 @@ $idiomas = ['es' => 'ES', 'en' => 'EN'];
             </ul>
 
             <div class="navbar__acciones">
-                <div class="navbar__idioma" role="group" aria-label="<?php echo e(t('nav.idioma')); ?>">
-                    <?php foreach ($idiomas as $codigo => $etiqueta): ?>
-                        <a class="<?php echo idioma() === $codigo ? 'es-activo' : ''; ?>" href="<?php echo e(ruta('idioma?l=' . $codigo)); ?>"
-                           lang="<?php echo $codigo; ?>" <?php echo idioma() === $codigo ? 'aria-current="true"' : ''; ?>><?php echo $etiqueta; ?></a>
-                    <?php endforeach; ?>
-                </div>
+                <?php require __DIR__ . '/selector_idioma.php'; ?>
 
                 <a class="navbar__carrito" href="<?php echo e(ruta('carrito')); ?>" aria-label="<?php echo e(t('nav.carrito')); ?> (<?php echo (int) $cantidadCarrito; ?>)">
                     <?php echo icono('carrito'); ?>

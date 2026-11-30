@@ -24,6 +24,8 @@ class CategoriaController extends Controller
         $this->requiereRol(ROL_ADMIN);
         $this->vista('categoria/listado', [
             'categorias' => $this->categorias->listarParaAdmin(),
+            // Marcas reales: si se sumaban por categoría, una tienda con dos categorías contaba doble
+            'cifras'     => (new ProductoService())->cifrasSitio(),
             'admin'      => AdminController::datosAdmin(),
         ]);
     }

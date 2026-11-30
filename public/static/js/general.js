@@ -10,6 +10,7 @@
    2. Toast: cerrar el mensaje de éxito / error.
    3. Mostrar u ocultar la contraseña (botón con el ojo).
    4. Pantalla de carga y botones "cargando".
+   5. Avisos y confirmaciones con el diseño del toast (en vez de alert y confirm).
    ========================================================== */
 
 // 1. Menú en celular
@@ -163,3 +164,79 @@ window.addEventListener("pageshow", function () {
         botonesCargando[i].classList.remove("es-cargando");
     }
 });
+
+// 5. Avisos y confirmaciones con el mismo diseño del toast.
+//    Reemplazan alert() y confirm() del navegador, que se ven distintos en cada
+//    navegador y no siguen el diseño de Ventica. Las plantillas están en footer.php.
+
+// Saca una copia de una plantilla <template> y la pone en la página
+function crearToast(idPlantilla, texto) {
+    // Si ya hay un aviso o una pregunta en pantalla, se quita para no encimarlos
+    const anterior = document.getElementById("toastDinamico");
+    if (anterior) {
+        anterior.remove();
+    }
+
+    const nuevo = document.getElementById(idPlantilla).content.firstElementChild.cloneNode(true);
+    nuevo.id = "toastDinamico";
+    nuevo.getElementsByClassName("toast__texto")[0].textContent = texto;
+    document.body.appendChild(nuevo);
+    return nuevo;
+}
+
+function quitarToast(elemento) {
+    elemento.classList.add("es-saliendo");
+    setTimeout(function () {
+        elemento.remove();
+    }, 300);
+}
+
+// Aviso: tipo "exito" (se va solo a los 6 segundos) o "error" (se cierra con la X)
+function mostrarAviso(texto, tipo) {
+    let plantilla = "plantillaAvisoExito";
+    if (tipo === "error") {
+        plantilla = "plantillaAvisoError";
+    }
+
+    const aviso = crearToast(plantilla, texto);
+    aviso.getElementsByClassName("toast__cerrar")[0].addEventListener("click", function () {
+        quitarToast(aviso);
+    });
+    if (tipo !== "error") {
+        setTimeout(function () {
+            if (aviso.isConnected) {
+                quitarToast(aviso);
+            }
+        }, 6000);
+    }
+}
+
+// Confirmación: muestra la pregunta con Cancelar y Aceptar.
+// alAceptar es la función que se ejecuta solo si la persona acepta.
+function pedirConfirmacion(texto, alAceptar) {
+    const pregunta = crearToast("plantillaConfirmar", texto);
+    const botonAceptar = pregunta.getElementsByClassName("toast__aceptar")[0];
+    const botonCancelar = pregunta.getElementsByClassName("toast__cancelar")[0];
+
+    function cerrarConEscape(evento) {
+        if (evento.key === "Escape") {
+            cancelar();
+        }
+    }
+    function cancelar() {
+        document.removeEventListener("keydown", cerrarConEscape);
+        quitarToast(pregunta);
+    }
+
+    botonCancelar.addEventListener("click", cancelar);
+    botonAceptar.addEventListener("click", function () {
+        document.removeEventListener("keydown", cerrarConEscape);
+        botonAceptar.disabled = true;
+        botonCancelar.disabled = true;
+        quitarToast(pregunta);
+        alAceptar();
+    });
+    // La tecla Escape también cancela
+    document.addEventListener("keydown", cerrarConEscape);
+    botonAceptar.focus();
+}

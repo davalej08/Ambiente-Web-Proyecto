@@ -85,7 +85,11 @@ if (formPerfil) {
 
         if (hayErrores) {
             evento.preventDefault();
-            mensaje.textContent = "Revisá los campos marcados en rojo.";
+            if (document.documentElement.lang === "en") {
+                mensaje.textContent = "Please check the fields marked in red.";
+            } else {
+                mensaje.textContent = "Revisá los campos marcados en rojo.";
+            }
             mensaje.className = "perfil__mensaje es-error";
         }
     });

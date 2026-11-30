@@ -45,8 +45,8 @@ require __DIR__ . '/header.php';
         <?php endif; ?>
 
         <div class="fila error-pagina__acciones">
-            <a class="btn btn--primario" href="<?php echo e(ruta('')); ?>">Ir al inicio</a>
-            <a class="btn btn--borde" href="<?php echo e(ruta('catalogo')); ?>">Explorar el catálogo</a>
+            <a class="btn btn--primario" href="<?php echo e(ruta('')); ?>"><?php echo e(t('err.ir_al_inicio')); ?></a>
+            <a class="btn btn--borde" href="<?php echo e(ruta('catalogo')); ?>"><?php echo e(t('err.explorar_el_catalogo')); ?></a>
         </div>
     </div>
 </main>

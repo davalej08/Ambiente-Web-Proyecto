@@ -31,22 +31,22 @@ if (!isset($categoriasFiltro)) {
 }
 
 $metodosPago = [
-    'sinpe'    => 'SINPE Móvil Inmediato',
-    'tarjeta'  => 'Tarjeta Débito / Crédito',
-    'efectivo' => 'Efectivo contra entrega',
+    'sinpe'    => t('cat.pago_sinpe'),
+    'tarjeta'  => t('cat.pago_tarjeta'),
+    'efectivo' => t('cat.pago_efectivo'),
 ];
 
 $metodosEntrega = [
-    'correos'    => 'Correos de Costa Rica',
-    'taller'     => 'Retiro en taller',
-    'mensajeria' => 'Mensajería GAM (mismo día)',
+    'correos'    => t('cat.entrega_correos'),
+    'taller'     => t('cat.entrega_taller'),
+    'mensajeria' => t('cat.entrega_mensajeria'),
 ];
 
 $opcionesOrden = [
-    'recomendados' => 'Recomendados por la Comunidad',
-    'recientes'    => 'Más recientes',
-    'precio_asc'   => 'Precio: menor a mayor',
-    'precio_desc'  => 'Precio: mayor a menor',
+    'recomendados' => t('cat.orden_recomendados'),
+    'recientes'    => t('cat.orden_recientes'),
+    'precio_asc'   => t('cat.orden_precio_asc'),
+    'precio_desc'  => t('cat.orden_precio_desc'),
 ];
 
 // Productos de muestra (las imágenes están en public/static/img/uploads/productos/)
@@ -121,6 +121,11 @@ $filtrosUrl = http_build_query([
     'orden'     => $ordenActual,
 ]);
 
+// Cifras reales que envía el controlador (emprendimientos aprobados y provincias)
+if (!isset($cifras)) {
+    $cifras = ['emprendimientos' => 0, 'provincias' => 0];
+}
+
 require __DIR__ . '/../general/header.php';
 ?>
 
@@ -129,35 +134,34 @@ require __DIR__ . '/../general/header.php';
     <!-- ===== Hero con buscador ===== -->
     <section class="catalogo-hero">
         <div class="contenedor catalogo-hero__contenido">
-            <span class="pill"><span class="punto"></span> MERCADO NACIONAL AUTÉNTICO <span class="separador">•</span> 1,420+ Emprendedores Verificados</span>
-            <h1 class="catalogo-hero__titulo">Descubrí lo mejor hecho con manos ticas</h1>
+            <span class="pill"><span class="punto"></span> <?php echo e(t('cat.mercado_nacional_autentico')); ?> <span class="separador">•</span> <?php echo (int) $cifras['emprendimientos']; ?> <?php echo e(t('cat.emprendimientos_verificados')); ?></span>
+            <h1 class="catalogo-hero__titulo"><?php echo e(t('cat.descubri_lo_mejor_hecho')); ?></h1>
             <p class="texto-guia">
-                Conectá directamente con artesanos, tostadores de café y productores locales de las 7 provincias
-                de Costa Rica. Sin intermediarios, con pago directo por SINPE Móvil.
+                <?php echo e(t('cat.conecta_directamente_con_artesanos')); ?>
             </p>
 
             <form class="buscador" method="get" action="<?php echo e(ruta('catalogo')); ?>" role="search">
                 <label class="buscador__campo">
-                    <span class="oculto-visual">Buscar productos</span>
+                    <span class="oculto-visual"><?php echo e(t('cat.buscar_productos')); ?></span>
                     <?php echo icono('buscar'); ?>
-                    <input type="search" name="q" value="<?php echo e($busqueda); ?>" placeholder="Buscá por producto, artesano o provincia (ej. Café Tarrazú)">
+                    <input type="search" name="q" value="<?php echo e($busqueda); ?>" placeholder="<?php echo e(t('cat.busca_por_producto_artesano')); ?>">
                 </label>
                 <label class="buscador__provincia">
-                    <span class="oculto-visual">Provincia</span>
+                    <span class="oculto-visual"><?php echo e(t('cat.provincia')); ?></span>
                     <?php echo icono('ubicacion'); ?>
                     <select name="provincia">
-                        <option value="">Todas las provincias</option>
+                        <option value=""><?php echo e(t('cat.todas_las_provincias')); ?></option>
                         <?php foreach ($provincias as $provincia): ?>
                             <option value="<?php echo e($provincia); ?>" <?php echo $provinciaActual === $provincia ? 'selected' : ''; ?>><?php echo e($provincia); ?></option>
                         <?php endforeach; ?>
                     </select>
                 </label>
-                <button class="btn btn--oscuro" type="submit">Explorar <?php echo icono('flecha'); ?></button>
+                <button class="btn btn--oscuro" type="submit"><?php echo e(t('cat.explorar')); ?> <?php echo icono('flecha'); ?></button>
             </form>
 
-            <nav class="provincias" aria-label="Filtrar por provincia">
-                <span class="provincias__titulo">Provincias:</span>
-                <a class="chip <?php echo $provinciaActual === '' ? 'es-activo' : ''; ?>" href="<?php echo e(ruta('catalogo')); ?>">Todas</a>
+            <nav class="provincias" aria-label="<?php echo e(t('cat.filtrar_por_provincia')); ?>">
+                <span class="provincias__titulo"><?php echo e(t('cat.provincias')); ?></span>
+                <a class="chip <?php echo $provinciaActual === '' ? 'es-activo' : ''; ?>" href="<?php echo e(ruta('catalogo')); ?>"><?php echo e(t('cat.todas')); ?></a>
                 <?php foreach ($provincias as $provincia): ?>
                     <a class="chip <?php echo $provinciaActual === $provincia ? 'es-activo' : ''; ?>"
                        href="<?php echo e(ruta('catalogo') . '?provincia=' . urlencode($provincia)); ?>"><?php echo e($provincia); ?></a>
@@ -172,7 +176,7 @@ require __DIR__ . '/../general/header.php';
         <!-- Filtros -->
         <aside class="catalogo__lateral">
             <button class="btn btn--borde btn--bloque filtros__abrir" type="button" id="abrirFiltros" aria-expanded="false" aria-controls="formFiltros">
-                <?php echo icono('filtros'); ?> <span id="textoFiltros">Mostrar filtros</span>
+                <?php echo icono('filtros'); ?> <span id="textoFiltros"><?php echo e(t('cat.mostrar_filtros')); ?></span>
             </button>
 
             <form class="filtros tarjeta" id="formFiltros" method="get" action="<?php echo e(ruta('catalogo')); ?>">
@@ -180,12 +184,12 @@ require __DIR__ . '/../general/header.php';
                 <input type="hidden" name="provincia" value="<?php echo e($provinciaActual); ?>">
 
                 <div class="filtros__cabecera">
-                    <h2><?php echo icono('filtros'); ?> Filtros Ticos</h2>
-                    <a href="<?php echo e(ruta('catalogo')); ?>">Limpiar</a>
+                    <h2><?php echo icono('filtros'); ?> <?php echo e(t('cat.filtros_ticos')); ?></h2>
+                    <a href="<?php echo e(ruta('catalogo')); ?>"><?php echo e(t('cat.limpiar')); ?></a>
                 </div>
 
                 <fieldset class="filtros__grupo">
-                    <legend>Categorías Populares</legend>
+                    <legend><?php echo e(t('cat.categorias_populares')); ?></legend>
                     <?php foreach ($categoriasFiltro as $categoria): ?>
                         <label class="casilla filtros__opcion">
                             <input type="checkbox" name="categoria[]" value="<?php echo (int) $categoria['id']; ?>"
@@ -197,29 +201,29 @@ require __DIR__ . '/../general/header.php';
                 </fieldset>
 
                 <fieldset class="filtros__grupo">
-                    <legend>Rango de Precio (Colones ₡)</legend>
+                    <legend><?php echo e(t('cat.rango_de_precio_colones')); ?></legend>
                     <div class="rango">
                         <label>
-                            <span>Mínimo</span>
+                            <span><?php echo e(t('cat.minimo')); ?></span>
                             <input type="number" name="min" min="0" step="500" placeholder="₡2,500" value="<?php echo e($precioMinimo); ?>">
                         </label>
                         <span class="rango__guion" aria-hidden="true">–</span>
                         <label>
-                            <span>Máximo</span>
+                            <span><?php echo e(t('cat.maximo')); ?></span>
                             <input type="number" name="max" min="0" step="500" placeholder="₡25,000" value="<?php echo e($precioMaximo); ?>">
                         </label>
                     </div>
                 </fieldset>
 
                 <fieldset class="filtros__grupo">
-                    <legend>Método de Pago Preferido</legend>
+                    <legend><?php echo e(t('cat.metodo_de_pago_preferido')); ?></legend>
                     <?php foreach ($metodosPago as $clave => $texto): ?>
                         <label class="casilla filtros__opcion <?php echo $pagoActual === $clave ? 'es-marcada' : ''; ?>">
                             <input type="radio" name="pago" value="<?php echo e($clave); ?>" <?php echo $pagoActual === $clave ? 'checked' : ''; ?>>
                             <span>
                                 <?php echo e($texto); ?>
                                 <?php if ($clave === 'sinpe'): ?>
-                                    <small class="filtros__nota">Pago directo al artesano</small>
+                                    <small class="filtros__nota"><?php echo e(t('cat.pago_directo_al_artesano')); ?></small>
                                 <?php endif; ?>
                             </span>
                         </label>
@@ -227,7 +231,7 @@ require __DIR__ . '/../general/header.php';
                 </fieldset>
 
                 <fieldset class="filtros__grupo">
-                    <legend>Entrega y Envíos</legend>
+                    <legend><?php echo e(t('cat.entrega_y_envios')); ?></legend>
                     <?php foreach ($metodosEntrega as $clave => $texto): ?>
                         <label class="casilla filtros__opcion">
                             <input type="checkbox" name="entrega[]" value="<?php echo e($clave); ?>"
@@ -235,21 +239,21 @@ require __DIR__ . '/../general/header.php';
                             <span>
                                 <?php echo e($texto); ?>
                                 <?php if ($clave === 'mensajeria'): ?>
-                                    <small class="filtros__nota">San José, Alajuela, Cartago y Heredia</small>
+                                    <small class="filtros__nota"><?php echo e(t('cat.san_jose_alajuela_cartago')); ?></small>
                                 <?php endif; ?>
                             </span>
                         </label>
                     <?php endforeach; ?>
                 </fieldset>
 
-                <button class="btn btn--oscuro btn--bloque btn--sm" type="submit">Aplicar filtros</button>
+                <button class="btn btn--oscuro btn--bloque btn--sm" type="submit"><?php echo e(t('cat.aplicar_filtros')); ?></button>
             </form>
 
             <div class="cta-lateral">
                 <?php echo icono('verificado'); ?>
-                <h2>¿Tenés un emprendimiento?</h2>
-                <p>Sumá tu catálogo artesanal a Ventica y vendé a miles de personas en todo Costa Rica.</p>
-                <a class="btn btn--sm btn--blanco" href="<?php echo e(ruta('auth/registro-vendedor')); ?>">Abrir mi Vitrina <?php echo icono('flecha'); ?></a>
+                <h2><?php echo e(t('cat.tenes_un_emprendimiento')); ?></h2>
+                <p><?php echo e(t('cat.suma_tu_catalogo_artesanal')); ?></p>
+                <a class="btn btn--sm btn--blanco" href="<?php echo e(ruta('auth/registro-vendedor')); ?>"><?php echo e(t('cat.abrir_mi_vitrina')); ?> <?php echo icono('flecha'); ?></a>
             </div>
         </aside>
 
@@ -257,8 +261,8 @@ require __DIR__ . '/../general/header.php';
         <div class="catalogo__resultados">
             <div class="resultados__barra tarjeta">
                 <h2>
-                    Catálogo Destacado
-                    <span class="insignia"><?php echo count($productos); ?> de <?php echo (int) $totalProductos; ?> productos</span>
+                    <?php echo e(t('cat.catalogo_destacado')); ?>
+                    <span class="insignia"><?php echo count($productos); ?> <?php echo e(t('cat.de')); ?> <?php echo (int) $totalProductos; ?> <?php echo e(t('comun.productos')); ?></span>
                 </h2>
                 <form class="ordenar" id="formOrden" method="get" action="<?php echo e(ruta('catalogo')); ?>">
                     <input type="hidden" name="q" value="<?php echo e($busqueda); ?>">
@@ -273,7 +277,7 @@ require __DIR__ . '/../general/header.php';
                     <?php foreach ($entregasMarcadas as $entregaMarcada): ?>
                         <input type="hidden" name="entrega[]" value="<?php echo e($entregaMarcada); ?>">
                     <?php endforeach; ?>
-                    <label for="orden">Ordenar por:</label>
+                    <label for="orden"><?php echo e(t('cat.ordenar_por')); ?></label>
                     <select id="orden" name="orden">
                         <?php foreach ($opcionesOrden as $clave => $texto): ?>
                             <option value="<?php echo e($clave); ?>" <?php echo $ordenActual === $clave ? 'selected' : ''; ?>><?php echo e($texto); ?></option>
@@ -285,9 +289,9 @@ require __DIR__ . '/../general/header.php';
             <?php if (count($productos) === 0): ?>
                 <div class="sin-resultados tarjeta">
                     <?php echo icono('buscar'); ?>
-                    <h3>No encontramos productos con esos filtros</h3>
-                    <p class="texto-guia">Probá con otra provincia o quitá algunos filtros.</p>
-                    <a class="btn btn--borde" href="<?php echo e(ruta('catalogo')); ?>">Ver todo el catálogo</a>
+                    <h3><?php echo e(t('cat.no_encontramos_productos_con')); ?></h3>
+                    <p class="texto-guia"><?php echo e(t('cat.proba_con_otra_provincia')); ?></p>
+                    <a class="btn btn--borde" href="<?php echo e(ruta('catalogo')); ?>"><?php echo e(t('cat.ver_todo_el_catalogo')); ?></a>
                 </div>
             <?php else: ?>
                 <ul class="productos">
@@ -325,13 +329,13 @@ require __DIR__ . '/../general/header.php';
                                     <p class="producto__emprendimiento"><?php echo e($producto['emprendimiento']); ?></p>
 
                                     <div class="producto__pie">
-                                        <p class="producto__precio"><small>Precio</small> <?php echo colones($producto['precio']); ?></p>
+                                        <p class="producto__precio"><small><?php echo e(t('comun.precio')); ?></small> <?php echo colones($producto['precio']); ?></p>
                                         <form method="post" action="<?php echo e(ruta('carrito/agregar')); ?>">
                                             <input type="hidden" name="csrf_token" value="<?php echo e(valor($_SESSION, 'csrf_token', '')); ?>">
                                             <input type="hidden" name="id_producto" value="<?php echo (int) $producto['id']; ?>">
                                             <input type="hidden" name="cantidad" value="1">
                                             <button class="btn btn--oscuro btn--sm" type="submit" aria-label="Pedir <?php echo e($producto['nombre']); ?>">
-                                                Pedir <?php echo icono('rayo'); ?>
+                                                <?php echo e(t('comun.pedir')); ?> <?php echo icono('rayo'); ?>
                                             </button>
                                         </form>
                                     </div>
@@ -343,9 +347,9 @@ require __DIR__ . '/../general/header.php';
 
                 <!-- Paginación: 1 2 3 … 14  (con un for, como en los ejemplos de clase) -->
                 <?php if ($totalPaginas > 1): ?>
-                    <nav class="paginacion" aria-label="Paginación del catálogo">
+                    <nav class="paginacion" aria-label="<?php echo e(t('cat.paginacion_del_catalogo')); ?>">
                         <?php if ($paginaActual > 1): ?>
-                            <a href="<?php echo e(ruta('catalogo') . '?' . $filtrosUrl . '&pagina=' . ($paginaActual - 1)); ?>" aria-label="Página anterior"><?php echo icono('izquierda'); ?></a>
+                            <a href="<?php echo e(ruta('catalogo') . '?' . $filtrosUrl . '&pagina=' . ($paginaActual - 1)); ?>" aria-label="<?php echo e(t('cat.pagina_anterior')); ?>"><?php echo icono('izquierda'); ?></a>
                         <?php endif; ?>
 
                         <?php
@@ -362,7 +366,7 @@ require __DIR__ . '/../general/header.php';
                         ?>
 
                         <?php if ($paginaActual < $totalPaginas): ?>
-                            <a href="<?php echo e(ruta('catalogo') . '?' . $filtrosUrl . '&pagina=' . ($paginaActual + 1)); ?>" aria-label="Página siguiente"><?php echo icono('derecha'); ?></a>
+                            <a href="<?php echo e(ruta('catalogo') . '?' . $filtrosUrl . '&pagina=' . ($paginaActual + 1)); ?>" aria-label="<?php echo e(t('cat.pagina_siguiente')); ?>"><?php echo icono('derecha'); ?></a>
                         <?php endif; ?>
                     </nav>
                 <?php endif; ?>
@@ -374,16 +378,15 @@ require __DIR__ . '/../general/header.php';
     <section class="contenedor">
         <div class="cta-comunidad">
             <div>
-                <p class="sobretitulo sobretitulo--lima">Comunidad artesanal</p>
-                <h2>Apoyemos el talento de nuestros pueblos</h2>
+                <p class="sobretitulo sobretitulo--lima"><?php echo e(t('cat.comunidad_artesanal')); ?></p>
+                <h2><?php echo e(t('cat.apoyemos_el_talento_de')); ?></h2>
                 <p>
-                    Cada compra en Ventica activa la economía local, preserva tradiciones costarricenses
-                    y genera empleo digno para familias campesinas e indígenas.
+                    <?php echo e(t('cat.cada_compra_en_ventica')); ?>
                 </p>
             </div>
             <div class="cta-comunidad__acciones">
-                <a class="btn btn--lima" href="<?php echo e(ruta('auth/registro-vendedor')); ?>">Registrar mi Taller Gratis</a>
-                <a class="btn btn--transparente" href="<?php echo e(ruta('historias')); ?>">Conocer más historias</a>
+                <a class="btn btn--lima" href="<?php echo e(ruta('auth/registro-vendedor')); ?>"><?php echo e(t('cat.registrar_mi_taller_gratis')); ?></a>
+                <a class="btn btn--transparente" href="<?php echo e(ruta('historias')); ?>"><?php echo e(t('cat.conocer_mas_historias')); ?></a>
             </div>
         </div>
     </section>

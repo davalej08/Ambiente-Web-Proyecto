@@ -785,6 +785,18 @@ select.campo__entrada {
     animation-play-state: paused;
 }
 
+/* Toast de confirmación: misma tarjeta, con los botones Cancelar y Aceptar */
+.toast__acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+}
+
+.toast--confirmar .toast__texto {
+    white-space: pre-line;
+}
+
 .toast.es-saliendo {
     animation: toastSale 0.3s ease-in forwards;
 }

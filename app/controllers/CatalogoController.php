@@ -24,6 +24,7 @@ class CatalogoController extends Controller
     {
         $this->vista('general/landing', [
             'categorias' => $this->productos->categoriasInicio(),
+            'cifras'     => $this->productos->cifrasSitio(),
         ]);
     }
 
@@ -40,6 +41,7 @@ class CatalogoController extends Controller
             'paginaActual'     => $resultado['paginaActual'],
             'totalPaginas'     => $resultado['totalPaginas'],
             'categoriasFiltro' => $this->productos->categoriasFiltro(),
+            'cifras'           => $this->productos->cifrasSitio(),
             'favoritosIds'     => (new UsuarioService())->idsFavoritos(Sesion::rol() === ROL_CLIENTE ? Sesion::idUsuario() : 0),
         ]);
     }

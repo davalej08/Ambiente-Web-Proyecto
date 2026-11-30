@@ -45,6 +45,15 @@ if (!isset($busquedaInicial)) {
 $provincias = ['San José', 'Alajuela', 'Cartago', 'Heredia', 'Guanacaste', 'Puntarenas', 'Limón'];
 $totalFilas = count($emprendimientos);
 
+// Provincias donde hay al menos un emprendimiento (antes decía "7" fijo)
+$provinciasConEmprendimientos = [];
+for ($i = 0; $i < $totalFilas; $i++) {
+    if (!in_array($emprendimientos[$i]['provincia'], $provinciasConEmprendimientos)) {
+        $provinciasConEmprendimientos[] = $emprendimientos[$i]['provincia'];
+    }
+}
+$totalProvincias = count($provinciasConEmprendimientos);
+
 require __DIR__ . '/../general/header.php';
 ?>
 
@@ -71,7 +80,7 @@ require __DIR__ . '/../general/header.php';
                         <span class="ad-cobertura__icono"><?php echo icono('ubicacion'); ?></span>
                         <span>
                             <small>Cobertura país</small>
-                            <strong><span id="contadorActivos"><?php echo $totalActivos; ?></span> activos</strong> <em>en 7 provincias</em>
+                            <strong><span id="contadorActivos"><?php echo $totalActivos; ?></span> activos</strong> <em>en <?php echo $totalProvincias; ?> <?php echo $totalProvincias === 1 ? 'provincia' : 'provincias'; ?></em>
                         </span>
                     </div>
                     <button class="btn btn--oscuro solo-pantalla" type="button" id="botonExportar"><?php echo icono('recibo'); ?> Exportar Reporte</button>
@@ -164,16 +173,8 @@ require __DIR__ . '/../general/header.php';
 
             <!-- Pie: cantidad y paginación -->
             <div class="ad-pie">
-                <p id="contadorFilas">Mostrando 1-<?php echo $totalFilas; ?> de <?php echo $totalActivos; ?> emprendimientos</p>
-                <nav class="ad-paginacion solo-pantalla" aria-label="Paginación">
-                    <a href="#" aria-label="Página anterior">‹</a>
-                    <a href="#" class="es-actual" aria-current="page">1</a>
-                    <a href="#">2</a>
-                    <a href="#">3</a>
-                    <span>…</span>
-                    <a href="#">54</a>
-                    <a href="#" aria-label="Página siguiente">›</a>
-                </nav>
+                <!-- Todas las filas están en la página; el buscador actualiza este contador -->
+                <p id="contadorFilas">Mostrando <?php echo $totalFilas; ?> de <?php echo $totalFilas; ?> emprendimientos</p>
             </div>
 
         </main>

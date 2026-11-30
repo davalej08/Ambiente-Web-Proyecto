@@ -371,6 +371,8 @@ class VendedorService
                 'ubicacion'  => (string) $fila['ubicacion'],
                 'provincia'  => provinciaDe((string) $fila['ubicacion']),
                 'fecha'      => fechaCorta($fila['fecha_solicitud']),
+                // Días que lleva esperando revisión (para el promedio de la pantalla)
+                'dias'       => (int) floor((time() - strtotime($fila['fecha_solicitud'])) / 86400),
                 'estado'     => $completo ? 'ok' : 'alerta',
                 'nota'       => $nota,
                 'semaforo'   => $semaforo,

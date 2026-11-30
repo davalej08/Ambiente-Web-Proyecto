@@ -76,12 +76,12 @@ require __DIR__ . '/../general/header.php';
     <!-- ===== Mensaje principal ===== -->
     <header class="confirmacion__encabezado">
         <span class="confirmacion__check"><?php echo icono('check'); ?></span>
-        <p class="sobretitulo">Pedido #<?php echo (int) $pedido['id']; ?> · <?php echo e($pedido['fecha']); ?></p>
-        <h1 class="titulo-pagina">¡Gracias por comprar local!</h1>
+        <p class="sobretitulo"><?php echo e(t('comun.pedido')); ?><?php echo (int) $pedido['id']; ?> · <?php echo e($pedido['fecha']); ?></p>
+        <h1 class="titulo-pagina"><?php echo e(t('conf.gracias_por_comprar_local')); ?></h1>
         <p class="texto-guia">
-            Recibimos tu pedido y ya les avisamos a los emprendedores.
+            <?php echo e(t('conf.recibimos_tu_pedido_y')); ?>
             <?php if ($pagaPorSinpe): ?>
-                Para que lo preparen, hacé el pago por SINPE Móvil a cada uno.
+                <?php echo e(t('conf.para_que_lo_preparen')); ?>
             <?php endif; ?>
         </p>
     </header>
@@ -91,7 +91,7 @@ require __DIR__ . '/../general/header.php';
         <!-- ===== Pagos por emprendimiento ===== -->
         <section class="confirmacion__principal" aria-labelledby="tituloPagos">
             <h2 class="titulo-seccion" id="tituloPagos">
-                <?php echo $pagaPorSinpe ? 'Pagos por SINPE Móvil' : 'Resumen por emprendimiento'; ?>
+                <?php echo e($pagaPorSinpe ? t('conf.pagos_sinpe') : t('conf.resumen_por_emprendimiento')); ?>
             </h2>
 
             <?php foreach ($pedido['grupos'] as $grupo): ?>
@@ -101,7 +101,7 @@ require __DIR__ . '/../general/header.php';
                             <h3><?php echo e($grupo['emprendimiento']); ?></h3>
                             <p class="campo__nota"><?php echo e($grupo['dueno']); ?></p>
                         </div>
-                        <span class="estado estado--pendiente">Pendiente de pago</span>
+                        <span class="estado estado--pendiente"><?php echo e(t('conf.pendiente_de_pago')); ?></span>
                     </header>
 
                     <ul class="pago-grupo__productos">
@@ -117,18 +117,18 @@ require __DIR__ . '/../general/header.php';
                     <?php if ($pagaPorSinpe): ?>
                         <div class="pago-grupo__sinpe">
                             <div>
-                                <p class="campo__etiqueta">SINPE Móvil</p>
+                                <p class="campo__etiqueta"><?php echo e(t('comun.sinpe_movil')); ?></p>
                                 <p class="pago-grupo__numero" id="sinpe-<?php echo e(str_replace('-', '', $grupo['sinpe'])); ?>"><?php echo e($grupo['sinpe']); ?></p>
                             </div>
                             <div>
-                                <p class="campo__etiqueta">Monto</p>
+                                <p class="campo__etiqueta"><?php echo e(t('conf.monto')); ?></p>
                                 <p class="pago-grupo__monto"><?php echo colones($grupo['subtotal']); ?></p>
                             </div>
                             <button class="btn btn--borde btn--sm copiar-sinpe" type="button" data-numero="<?php echo e($grupo['sinpe']); ?>">
-                                <?php echo icono('copiar'); ?> <span>Copiar número</span>
+                                <?php echo icono('copiar'); ?> <span><?php echo e(t('conf.copiar_numero')); ?></span>
                             </button>
                         </div>
-                        <p class="campo__nota">En el detalle del SINPE escribí: <strong>Ventica #<?php echo (int) $pedido['id']; ?></strong></p>
+                        <p class="campo__nota"><?php echo e(t('conf.en_el_detalle_del')); ?> <strong><?php echo e(t('conf.ventica')); ?><?php echo (int) $pedido['id']; ?></strong></p>
                     <?php endif; ?>
                 </article>
             <?php endforeach; ?>
@@ -137,32 +137,32 @@ require __DIR__ . '/../general/header.php';
         <!-- ===== Resumen lateral ===== -->
         <aside class="confirmacion__lateral">
             <div class="tarjeta">
-                <h2 class="titulo-seccion">Resumen</h2>
+                <h2 class="titulo-seccion"><?php echo e(t('conf.resumen')); ?></h2>
                 <dl class="confirmacion__totales">
-                    <div><dt>Productos</dt><dd><?php echo colones($totalProductos); ?></dd></div>
-                    <div><dt>Envío Correos de CR</dt><dd><?php echo colones($pedido['envio']); ?></dd></div>
-                    <div class="confirmacion__total"><dt>Total</dt><dd><?php echo colones($totalPedido); ?></dd></div>
+                    <div><dt><?php echo e(t('conf.productos')); ?></dt><dd><?php echo colones($totalProductos); ?></dd></div>
+                    <div><dt><?php echo e(t('comun.envio_correos_de_cr')); ?></dt><dd><?php echo colones($pedido['envio']); ?></dd></div>
+                    <div class="confirmacion__total"><dt><?php echo e(t('conf.total')); ?></dt><dd><?php echo colones($totalPedido); ?></dd></div>
                 </dl>
             </div>
 
             <div class="tarjeta">
-                <h2 class="titulo-seccion"><?php echo icono('camion'); ?> Entrega</h2>
+                <h2 class="titulo-seccion"><?php echo icono('camion'); ?> <?php echo e(t('conf.entrega')); ?></h2>
                 <p><strong><?php echo e($pedido['entrega']['nombre']); ?></strong> · <?php echo e($pedido['entrega']['telefono']); ?></p>
                 <p class="texto-guia"><?php echo e($pedido['entrega']['direccion']); ?></p>
             </div>
 
             <div class="tarjeta">
-                <h2 class="titulo-seccion">¿Qué sigue?</h2>
+                <h2 class="titulo-seccion"><?php echo e(t('conf.que_sigue')); ?></h2>
                 <ol class="confirmacion__pasos">
-                    <li>Hacés el SINPE a cada emprendedor.</li>
-                    <li>El emprendedor confirma tu pago.</li>
-                    <li>Te llega por Correos de Costa Rica.</li>
+                    <li><?php echo e(t('conf.haces_el_sinpe_a')); ?></li>
+                    <li><?php echo e(t('conf.el_emprendedor_confirma_tu')); ?></li>
+                    <li><?php echo e(t('conf.te_llega_por_correos')); ?></li>
                 </ol>
             </div>
 
             <div class="confirmacion__acciones">
-                <a class="btn btn--primario btn--bloque" href="<?php echo e(ruta('usuario/perfil') . '#pedidos'); ?>">Ver mis pedidos <?php echo icono('flecha'); ?></a>
-                <a class="btn btn--borde btn--bloque" href="<?php echo e(ruta('catalogo')); ?>">Seguir comprando</a>
+                <a class="btn btn--primario btn--bloque" href="<?php echo e(ruta('usuario/perfil') . '#pedidos'); ?>"><?php echo e(t('conf.ver_mis_pedidos')); ?> <?php echo icono('flecha'); ?></a>
+                <a class="btn btn--borde btn--bloque" href="<?php echo e(ruta('catalogo')); ?>"><?php echo e(t('conf.seguir_comprando')); ?></a>
             </div>
         </aside>
     </div>

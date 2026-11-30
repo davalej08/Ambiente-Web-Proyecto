@@ -59,7 +59,7 @@ require __DIR__ . '/../general/header.php';
                 <div class="encabezado-pagina">
                     <p class="fila gestion__estado">
                         <span class="chip">Inventario artesanal</span>
-                        <span><span class="punto"></span> Actualizado hace 24 min</span>
+                        <span><span class="punto"></span> Actualizado a las <?php echo date('g:i a'); ?></span>
                     </p>
                     <h1 class="titulo-pagina">Mis Productos</h1>
                     <p class="texto-guia">Gestioná la visibilidad y disponibilidad de tus piezas en el mercado nacional.</p>

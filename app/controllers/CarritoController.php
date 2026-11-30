@@ -70,7 +70,7 @@ class CarritoController extends Controller
         if ($error !== '') {
             Sesion::mensaje('aviso', $error);
         } else {
-            Sesion::mensaje('exito', 'Producto agregado al carrito.');
+            Sesion::mensaje('exito', t('msg.agregado_carrito'));
         }
         $this->volver('carrito');
     }
@@ -81,7 +81,7 @@ class CarritoController extends Controller
         $this->validarCsrf('carrito');
 
         $this->carrito->quitar((int) $this->entrada('id_producto', '0'));
-        Sesion::mensaje('info', 'Quitamos el producto de tu carrito.');
+        Sesion::mensaje('info', t('msg.quitado_carrito'));
         $this->redirigir('carrito');
     }
 }

@@ -120,6 +120,23 @@ class ProductoService
         return $lista;
     }
 
+    /**
+     * Cifras reales para los textos públicos (antes estaban escritas fijas: "+650", "1,420+").
+     *
+     * @return array ['emprendimientos' => int, 'provincias' => int]
+     */
+    public function cifrasSitio()
+    {
+        $fila = $this->productos->cifrasSitio();
+        if ($fila === null) {
+            return ['emprendimientos' => 0, 'provincias' => 0];
+        }
+        return [
+            'emprendimientos' => (int) $fila['emprendimientos'],
+            'provincias'      => (int) $fila['provincias'],
+        ];
+    }
+
     /** @return array Tarjetas de categorías del inicio (landing) */
     public function categoriasInicio()
     {
@@ -178,9 +195,10 @@ class ProductoService
             $imagen = $filas[0]['imagen'];
         }
 
-        $sellos = ['Hecho en ' . ($provincia !== '' ? $provincia : 'Costa Rica'), 'Emprendimiento verificado por Ventica'];
+        // Textos según el idioma elegido (HU-08)
+        $sellos = [t('vit.hecho_en') . ' ' . ($provincia !== '' ? $provincia : 'Costa Rica'), t('vit.verificado_ventica')];
         if ($aceptaSinpe) {
-            $sellos[] = 'Pago directo por SINPE Móvil';
+            $sellos[] = t('vit.pago_directo_sinpe');
         }
 
         $datos = [
@@ -188,9 +206,9 @@ class ProductoService
             'nombre'          => $emprendimiento['nombre_negocio'],
             'provincia'       => $provincia,
             'ubicacion'       => $emprendimiento['ubicacion'],
-            'altitud'         => $emprendimiento['categoria_principal'] !== null ? $emprendimiento['categoria_principal'] : 'Emprendimiento local',
+            'altitud'         => $emprendimiento['categoria_principal'] !== null ? $emprendimiento['categoria_principal'] : t('vit.emprendimiento_local'),
             'descripcion'     => $this->resumir($emprendimiento['descripcion'], 180),
-            'historia_titulo' => 'Hecho a mano en ' . trim($partesUbicacion[0]) . ' desde ' . date('Y', strtotime($emprendimiento['fecha_solicitud'])),
+            'historia_titulo' => t('vit.hecho_a_mano_en') . ' ' . trim($partesUbicacion[0]) . ' ' . t('vit.desde') . ' ' . date('Y', strtotime($emprendimiento['fecha_solicitud'])),
             'historia'        => (string) $emprendimiento['descripcion'],
             'sellos'          => $sellos,
             'calificacion'    => $emprendimiento['calificacion'] !== null ? (float) $emprendimiento['calificacion'] : 0,
@@ -202,18 +220,18 @@ class ProductoService
 
         // Productos y los botones para filtrarlos por categoría
         $productos = [];
-        $filtros = ['todos' => 'Todos los productos'];
+        $filtros = ['todos' => t('vit.todos_productos')];
         foreach ($filas as $fila) {
             $claveCategoria = 'cat-' . $fila['id_categoria'];
             $filtros[$claveCategoria] = $fila['categoria'];
 
             $stock = (int) $fila['cantidad_disponible'];
             if ($stock === 0) {
-                $estado = 'Agotado';
+                $estado = t('vit.agotado');
             } elseif ($stock <= 5) {
-                $estado = 'Últimas ' . $stock;
+                $estado = t('vit.ultimas') . ' ' . $stock;
             } else {
-                $estado = 'En stock';
+                $estado = t('vit.en_stock');
             }
 
             $productos[] = [
@@ -222,7 +240,7 @@ class ProductoService
                 'nota'      => $this->resumir($fila['descripcion'], 90),
                 'categoria' => $claveCategoria,
                 'etiqueta'  => $fila['categoria'],
-                'detalle'   => 'Hecho a mano',
+                'detalle'   => t('vit.hecho_a_mano'),
                 'estado'    => $estado,
                 'precio'    => (float) $fila['precio'],
                 'sinpe'     => $aceptaSinpe,

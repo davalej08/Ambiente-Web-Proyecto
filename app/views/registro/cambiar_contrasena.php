@@ -55,17 +55,17 @@ require __DIR__ . '/../general/header.php';
         <?php if ($cambiada): ?>
             <!-- Estado: contraseña guardada -->
             <span class="acceso-centrado__icono acceso-centrado__icono--exito"><?php echo icono('check'); ?></span>
-            <h1 class="acceso__titulo-form" id="tituloCambiar">¡Contraseña actualizada!</h1>
-            <p class="texto-guia">Ya podés iniciar sesión con tu contraseña nueva.</p>
+            <h1 class="acceso__titulo-form" id="tituloCambiar"><?php echo e(t('camb.contrasena_actualizada')); ?></h1>
+            <p class="texto-guia"><?php echo e(t('camb.ya_podes_iniciar_sesion')); ?></p>
             <div class="acceso-centrado__acciones">
-                <a class="btn btn--primario btn--bloque" href="<?php echo e(ruta('auth/login')); ?>">Iniciar sesión <?php echo icono('flecha'); ?></a>
+                <a class="btn btn--primario btn--bloque" href="<?php echo e(ruta('auth/login')); ?>"><?php echo e(t('camb.iniciar_sesion')); ?> <?php echo icono('flecha'); ?></a>
             </div>
 
         <?php else: ?>
             <!-- Estado: formulario -->
             <span class="acceso-centrado__icono"><?php echo icono('candado'); ?></span>
-            <h1 class="acceso__titulo-form" id="tituloCambiar">Creá tu contraseña nueva</h1>
-            <p class="texto-guia">Usá una contraseña que no hayas usado antes en Ventica.</p>
+            <h1 class="acceso__titulo-form" id="tituloCambiar"><?php echo e(t('camb.crea_tu_contrasena_nueva')); ?></h1>
+            <p class="texto-guia"><?php echo e(t('camb.usa_una_contrasena_que')); ?></p>
 
             <?php if (!empty($errores['general'])): ?>
                 <div class="mensaje mensaje--error" role="alert">
@@ -79,12 +79,12 @@ require __DIR__ . '/../general/header.php';
                 <input type="hidden" name="token" value="<?php echo e($token); ?>">
 
                 <div id="campo-contrasena" class="campo <?php echo claseError($errores, 'contrasena'); ?>">
-                    <label class="campo__etiqueta" for="contrasena">Contraseña nueva</label>
+                    <label class="campo__etiqueta" for="contrasena"><?php echo e(t('camb.contrasena_nueva')); ?></label>
                     <div class="campo__control">
                         <input class="campo__entrada" id="contrasena" name="contrasena" type="password"
                                placeholder="••••••••" autocomplete="new-password" required minlength="8"
                                aria-describedby="contrasenaError requisitos">
-                        <button class="campo__boton-icono" type="button" id="verContrasena" aria-label="Mostrar contraseña">
+                        <button class="campo__boton-icono" type="button" id="verContrasena" aria-label="<?php echo e(t('camb.mostrar_contrasena')); ?>">
                             <?php echo icono('ojo', 'icono-ver'); ?>
                             <?php echo icono('ojo-cerrado', 'icono-ocultar'); ?>
                         </button>
@@ -94,13 +94,13 @@ require __DIR__ . '/../general/header.php';
 
                 <!-- Requisitos: se marcan en verde mientras se escribe (validaciones.js) -->
                 <ul class="requisitos" id="requisitos">
-                    <li id="reqLargo"><?php echo icono('check'); ?> Al menos 8 caracteres</li>
-                    <li id="reqNumero"><?php echo icono('check'); ?> Al menos un número</li>
-                    <li id="reqMayuscula"><?php echo icono('check'); ?> Al menos una mayúscula</li>
+                    <li id="reqLargo"><?php echo icono('check'); ?> <?php echo e(t('camb.al_menos_8_caracteres')); ?></li>
+                    <li id="reqNumero"><?php echo icono('check'); ?> <?php echo e(t('camb.al_menos_un_numero')); ?></li>
+                    <li id="reqMayuscula"><?php echo icono('check'); ?> <?php echo e(t('camb.al_menos_una_mayuscula')); ?></li>
                 </ul>
 
                 <div id="campo-confirmacion" class="campo <?php echo claseError($errores, 'confirmacion'); ?>">
-                    <label class="campo__etiqueta" for="confirmacion">Confirmá la contraseña</label>
+                    <label class="campo__etiqueta" for="confirmacion"><?php echo e(t('camb.confirma_la_contrasena')); ?></label>
                     <input class="campo__entrada" id="confirmacion" name="confirmacion" type="password"
                            placeholder="••••••••" autocomplete="new-password" required
                            aria-describedby="confirmacionError">
@@ -108,17 +108,17 @@ require __DIR__ . '/../general/header.php';
                 </div>
 
                 <button class="btn btn--primario btn--lg btn--bloque" type="submit">
-                    Guardar contraseña <?php echo icono('flecha'); ?>
+                    <?php echo e(t('camb.guardar_contrasena')); ?> <?php echo icono('flecha'); ?>
                 </button>
             </form>
 
             <p class="acceso-centrado__volver">
-                <a href="<?php echo e(ruta('auth/login')); ?>"><?php echo icono('izquierda'); ?> Volver a iniciar sesión</a>
+                <a href="<?php echo e(ruta('auth/login')); ?>"><?php echo icono('izquierda'); ?> <?php echo e(t('rec.volver_a_iniciar_sesion')); ?></a>
             </p>
         <?php endif; ?>
     </section>
 
-    <p class="acceso-centrado__pie"><?php echo icono('escudo'); ?> Acceso protegido · Ventica Costa Rica</p>
+    <p class="acceso-centrado__pie"><?php echo icono('escudo'); ?> <?php echo e(t('rec.acceso_protegido_ventica_costa')); ?></p>
 </main>
 
 <?php require __DIR__ . '/../general/footer.php'; ?>

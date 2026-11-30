@@ -64,7 +64,7 @@ if (!isset($claseBody)) {
     <?php endforeach; ?>
 </head>
 <body class="<?php echo e($claseBody); ?>">
-    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+    <a class="saltar-contenido" href="#contenido"><?php echo e(t('comun.saltar_contenido')); ?></a>
 
     <?php
     if ($navbar) {

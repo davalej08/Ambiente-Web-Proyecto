@@ -35,6 +35,11 @@ $origenes = [
     ['texto' => t('origen.belleza'),  'detalle' => t('origen.bellezad')],
 ];
 
+// Cifras reales que envía el controlador (emprendimientos aprobados y provincias)
+if (!isset($cifras)) {
+    $cifras = ['emprendimientos' => 0, 'provincias' => 0];
+}
+
 require __DIR__ . '/header.php';
 ?>
 
@@ -65,7 +70,7 @@ require __DIR__ . '/header.php';
 
                 <dl class="hero__datos">
                     <div>
-                        <dt>+650</dt>
+                        <dt><?php echo (int) $cifras['emprendimientos']; ?></dt>
                         <dd><?php echo e(t('hero.dato1')); ?></dd>
                     </div>
                     <div>

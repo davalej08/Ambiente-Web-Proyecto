@@ -211,7 +211,7 @@ function eliminarCategoria(indice) {
         return;
     }
 
-    if (confirm("¿Eliminar la categoría " + nombre + "?")) {
+    pedirConfirmacion("¿Eliminar la categoría " + nombre + "?", function () {
         if (!MODO_DEMO) {
             document.getElementById("idCategoriaEliminar").value = document.getElementById("id-" + indice).value;
             document.getElementById("formEliminarCategoria").submit();
@@ -221,7 +221,7 @@ function eliminarCategoria(indice) {
         actualizarContador();
         cerrarFormulario();
         mostrarMensaje("La categoría " + nombre + " se eliminó.", "exito");
-    }
+    });
 }
 
 // Conecta los botones Editar y Eliminar de una tarjeta

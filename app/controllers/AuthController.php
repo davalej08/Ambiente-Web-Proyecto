@@ -30,7 +30,7 @@ class AuthController extends Controller
     public function login()
     {
         $this->siYaInicioSesion();
-        $this->vista('registro/login');
+        $this->vista('registro/login', ['cifras' => (new ProductoService())->cifrasSitio()]);
     }
 
     /** POST auth/login */
@@ -45,12 +45,12 @@ class AuthController extends Controller
         $resultado = $this->registro->iniciarSesion($datos['correo'], $this->entrada('contrasena'));
 
         if (count($resultado['errores']) > 0) {
-            $this->vista('registro/login', ['datos' => $datos, 'errores' => $resultado['errores']]);
+            $this->vista('registro/login', ['datos' => $datos, 'errores' => $resultado['errores'], 'cifras' => (new ProductoService())->cifrasSitio()]);
             return;
         }
 
         Sesion::iniciarUsuario($resultado['usuario']);
-        Sesion::mensaje('exito', '¡Hola, ' . explode(' ', $resultado['usuario']['nombre'])[0] . '! Qué bueno verte de nuevo.');
+        Sesion::mensaje('exito', t('msg.hola') . ' ' . explode(' ', $resultado['usuario']['nombre'])[0] . t('msg.hola_fin'));
 
         // Si venía de una página que pedía sesión (ej. el carrito), vuelve a esa
         if (isset($_SESSION['volver_a']) && Sesion::rol() === ROL_CLIENTE) {
@@ -66,9 +66,12 @@ class AuthController extends Controller
     /** GET auth/logout */
     public function logout()
     {
+        // El idioma elegido se conserva al cerrar sesión (HU-08)
+        $idiomaElegido = idioma();
         Sesion::cerrar();
         Sesion::iniciar();
-        Sesion::mensaje('info', 'Cerraste sesión. ¡Pura vida!');
+        $_SESSION['idioma'] = $idiomaElegido;
+        Sesion::mensaje('info', t('msg.sesion_cerrada'));
         $this->redirigir('');
     }
 
@@ -76,7 +79,7 @@ class AuthController extends Controller
     public function registro()
     {
         $this->siYaInicioSesion();
-        $this->vista('registro/registro_cliente');
+        $this->vista('registro/registro_cliente', ['cifras' => (new ProductoService())->cifrasSitio()]);
     }
 
     /** POST auth/registro */
@@ -98,13 +101,13 @@ class AuthController extends Controller
 
         if (count($resultado['errores']) > 0) {
             unset($datos['contrasena']);
-            $this->vista('registro/registro_cliente', ['datos' => $datos, 'errores' => $resultado['errores']]);
+            $this->vista('registro/registro_cliente', ['datos' => $datos, 'errores' => $resultado['errores'], 'cifras' => (new ProductoService())->cifrasSitio()]);
             return;
         }
 
         // La cuenta queda lista y con la sesión iniciada
         Sesion::iniciarUsuario($resultado['usuario']);
-        Sesion::mensaje('exito', '¡Te damos la bienvenida a Ventica! Tu cuenta quedó lista.');
+        Sesion::mensaje('exito', t('msg.bienvenida'));
         $this->redirigir('catalogo');
     }
 
@@ -161,7 +164,7 @@ class AuthController extends Controller
             return;
         }
 
-        Sesion::mensaje('exito', 'Solicitud enviada. Te avisaremos por correo cuando el equipo de Ventica la apruebe.');
+        Sesion::mensaje('exito', t('msg.solicitud_enviada'));
         $this->redirigir('');
     }
 

@@ -43,15 +43,16 @@ for (let i = 0; i < formsConfirmar.length; i++) {
         const fila = formsConfirmar[i].parentElement.parentElement;
         const cliente = fila.getElementsByTagName("h3")[0].textContent;
 
-        if (!confirm("¿Confirmar el pedido de " + cliente + "?")) {
-            evento.preventDefault();
-        } else {
+        // Primero se detiene el envío y se pregunta; solo si acepta se envía
+        evento.preventDefault();
+        pedirConfirmacion("¿Confirmar el pedido de " + cliente + "?", function () {
             fila.classList.add("es-confirmado");
             formsConfirmar[i].getElementsByTagName("button")[0].disabled = true;
 
             pedidosPendientes = pedidosPendientes - 1;
             document.getElementById("contadorPendientes").textContent = pedidosPendientes + " por procesar";
-        }
+            formsConfirmar[i].submit();
+        });
     });
 }
 
@@ -180,10 +181,13 @@ for (let i = 0; i < formsEliminar.length; i++) {
         const pedidos = parseInt(form.dataset.pedidos, 10);
         const enCurso = parseInt(form.dataset.enCurso, 10);
 
+        // Primero se detiene el envío; el formulario se manda solo si la persona acepta
+        evento.preventDefault();
+
         if (pedidos === 0) {
-            if (!confirm("¿Eliminar \"" + nombre + "\" para siempre? Esta acción no se puede deshacer.")) {
-                evento.preventDefault();
-            }
+            pedirConfirmacion("¿Eliminar \"" + nombre + "\" para siempre? Esta acción no se puede deshacer.", function () {
+                form.submit();
+            });
             return;
         }
 
@@ -193,12 +197,11 @@ for (let i = 0; i < formsEliminar.length; i++) {
         }
         texto += "\n\n¿Querés ocultarlo de tu tienda?";
 
-        if (!confirm(texto)) {
-            evento.preventDefault();
-            return;
-        }
-        // El servidor oculta el producto (queda pausado) en vez de borrarlo
-        form.elements["accion"].value = "ocultar";
+        pedirConfirmacion(texto, function () {
+            // El servidor oculta el producto (queda pausado) en vez de borrarlo
+            form.elements["accion"].value = "ocultar";
+            form.submit();
+        });
     });
 }
 
@@ -216,7 +219,7 @@ if (formPerfil) {
         if (fotoValida(archivo)) {
             document.getElementById("vistaLogo").src = URL.createObjectURL(archivo);
         } else {
-            alert("La foto debe ser JPG, PNG o WEBP de máximo 5 MB.");
+            mostrarAviso("La foto debe ser JPG, PNG o WEBP de máximo 5 MB.", "error");
             entradaLogo.value = "";
         }
     });

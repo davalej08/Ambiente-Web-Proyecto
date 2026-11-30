@@ -22,19 +22,19 @@ if (!isset($tienda)) {
 }
 
 $enlacesPanel = [
-    'inicio'    => ['texto' => 'Inicio',       'icono' => 'cuadricula', 'url' => ruta('vendedor/dashboard')],
-    'productos' => ['texto' => 'Mis Productos', 'icono' => 'caja',       'url' => ruta('vendedor/productos')],
-    'pedidos'   => ['texto' => 'Pedidos',       'icono' => 'camion',     'url' => ruta('vendedor/pedidos')],
-    'reportes'  => ['texto' => 'Reportes',      'icono' => 'grafico',    'url' => ruta('vendedor/reportes')],
-    'perfil'    => ['texto' => 'Mi Perfil',     'icono' => 'tienda',     'url' => ruta('vendedor/perfil')],
+    'inicio'    => ['texto' => t('portal.v_inicio'),       'icono' => 'cuadricula', 'url' => ruta('vendedor/dashboard')],
+    'productos' => ['texto' => t('portal.v_productos'), 'icono' => 'caja',       'url' => ruta('vendedor/productos')],
+    'pedidos'   => ['texto' => t('portal.v_pedidos'),       'icono' => 'camion',     'url' => ruta('vendedor/pedidos')],
+    'reportes'  => ['texto' => t('portal.v_reportes'),      'icono' => 'grafico',    'url' => ruta('vendedor/reportes')],
+    'perfil'    => ['texto' => t('portal.v_perfil'),     'icono' => 'tienda',     'url' => ruta('vendedor/perfil')],
 ];
 ?>
-<aside class="panel__lateral" aria-label="Menú del portal del emprendedor">
+<aside class="panel__lateral" aria-label="<?php echo e(t('portal.menu_emprendedor')); ?>">
     <a class="panel__marca" href="<?php echo e(ruta('vendedor/dashboard')); ?>">
         <span class="panel__marca-icono"><?php echo icono('tienda'); ?></span>
         <span>
             <strong>Ventica</strong>
-            <small>Portal del emprendedor</small>
+            <small><?php echo e(t('portal.portal_emprendedor')); ?></small>
         </span>
     </a>
 

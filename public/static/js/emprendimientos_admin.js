@@ -57,6 +57,10 @@ function filtrarEmprendimientos() {
     } else {
         document.getElementById("sinResultados").style.display = "none";
     }
+
+    // El contador muestra cuántas filas quedaron después de buscar o filtrar
+    document.getElementById("contadorFilas").textContent =
+        "Mostrando " + visibles + " de " + totalEmprendimientos + " emprendimientos";
 }
 
 // keyup: se dispara cada vez que se suelta una tecla dentro del buscador
@@ -122,10 +126,10 @@ for (let i = 0; i < totalEmprendimientos; i++) {
             pregunta = "¿Suspender " + nombre + "? Su vitrina dejará de verse en el catálogo.";
         }
 
-        if (confirm(pregunta)) {
+        pedirConfirmacion(pregunta, function () {
             document.getElementById("idEmprendimientoEstado").value = document.getElementById("id-" + i).value;
             document.getElementById("formEstadoEmprendimiento").submit();
-        }
+        });
     });
 }
 

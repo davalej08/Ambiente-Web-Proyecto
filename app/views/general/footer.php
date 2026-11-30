@@ -54,6 +54,43 @@ if (!isset($scripts)) {
         </div>
     </div>
 
+    <!-- Plantillas que usa general.js: avisos y confirmaciones con el mismo diseño del toast
+         (reemplazan alert() y confirm() del navegador) -->
+    <template id="plantillaAvisoExito">
+        <div class="toast toast--exito" role="status" data-cierre="auto">
+            <span class="toast__icono"><?php echo icono('check'); ?></span>
+            <div class="toast__cuerpo">
+                <p class="toast__titulo"><?php echo e(t('msg.titulo_exito')); ?></p>
+                <p class="toast__texto"></p>
+            </div>
+            <button class="toast__cerrar" type="button" aria-label="<?php echo e(t('msg.cerrar')); ?>"><?php echo icono('cerrar'); ?></button>
+            <span class="toast__tiempo" aria-hidden="true"></span>
+        </div>
+    </template>
+    <template id="plantillaAvisoError">
+        <div class="toast toast--error" role="alert" data-cierre="manual">
+            <span class="toast__icono"><?php echo icono('alerta'); ?></span>
+            <div class="toast__cuerpo">
+                <p class="toast__titulo"><?php echo e(t('msg.titulo_error')); ?></p>
+                <p class="toast__texto"></p>
+            </div>
+            <button class="toast__cerrar" type="button" aria-label="<?php echo e(t('msg.cerrar')); ?>"><?php echo icono('cerrar'); ?></button>
+        </div>
+    </template>
+    <template id="plantillaConfirmar">
+        <div class="toast toast--aviso toast--confirmar" role="alertdialog" data-cierre="manual">
+            <span class="toast__icono"><?php echo icono('alerta'); ?></span>
+            <div class="toast__cuerpo">
+                <p class="toast__titulo"><?php echo e(t('msg.titulo_confirmar')); ?></p>
+                <p class="toast__texto"></p>
+                <div class="toast__acciones">
+                    <button class="btn btn--borde btn--sm toast__cancelar" type="button"><?php echo e(t('msg.cancelar')); ?></button>
+                    <button class="btn btn--oscuro btn--sm toast__aceptar" type="button"><?php echo e(t('msg.aceptar')); ?></button>
+                </div>
+            </div>
+        </div>
+    </template>
+
     <!-- Scripts base compartidos (menú móvil, mensajes, mostrar contraseña, pantalla de carga) -->
     <script src="<?php echo e(recurso('js/general.js')); ?>"></script>
 

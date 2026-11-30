@@ -97,6 +97,10 @@ function filtrarUsuarios() {
     } else {
         document.getElementById("sinResultados").style.display = "none";
     }
+
+    // El contador muestra cuántas filas quedaron después de buscar o cambiar de pestaña
+    document.getElementById("contadorFilas").textContent =
+        "Mostrando " + visibles + " de " + totalUsuarios + " usuarios";
 }
 
 document.getElementById("buscarUsuario").addEventListener("keyup", filtrarUsuarios);
@@ -249,10 +253,10 @@ for (let i = 0; i < totalUsuarios; i++) {
             pregunta = "¿Suspender la cuenta de " + nombre + "? No podrá iniciar sesión.";
         }
 
-        if (confirm(pregunta)) {
+        pedirConfirmacion(pregunta, function () {
             document.getElementById("idUsuarioEstado").value = document.getElementById("id-" + i).value;
             document.getElementById("formEstadoUsuario").submit();
-        }
+        });
     });
 }
 

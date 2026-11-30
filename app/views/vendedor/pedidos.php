@@ -163,7 +163,7 @@ require __DIR__ . '/../general/header.php';
                 <div class="pedidos-resumen tarjeta">
                     <p class="pedidos-resumen__estado">
                         <span class="pill"><span class="punto"></span> En vivo · San José &amp; Provincias</span>
-                        <small>Actualizado hace 2 min</small>
+                        <small>Actualizado a las <?php echo date('g:i a'); ?></small>
                     </p>
 
                     <div class="pedidos-resumen__titulo">

@@ -30,10 +30,10 @@ require __DIR__ . '/../general/header.php';
 
 <main id="contenido" class="contenedor seccion resenas-cliente">
     <header class="encabezado-pagina">
-        <a class="enlace-volver" href="<?php echo e(ruta('usuario/perfil') . '#pedidos'); ?>"><?php echo icono('izquierda'); ?> Mis pedidos</a>
-        <p class="sobretitulo"><?php echo icono('estrella'); ?> Pedido #<?php echo (int) $idPedido; ?></p>
-        <h1 class="titulo-pagina">Calificá tu compra</h1>
-        <p class="texto-guia">Tu opinión aparece en la vitrina del emprendimiento y ayuda a otras personas a comprar local.</p>
+        <a class="enlace-volver" href="<?php echo e(ruta('usuario/perfil') . '#pedidos'); ?>"><?php echo icono('izquierda'); ?> <?php echo e(t('comun.mis_pedidos')); ?></a>
+        <p class="sobretitulo"><?php echo icono('estrella'); ?> <?php echo e(t('comun.pedido')); ?><?php echo (int) $idPedido; ?></p>
+        <h1 class="titulo-pagina"><?php echo e(t('res.califica_tu_compra')); ?></h1>
+        <p class="texto-guia"><?php echo e(t('res.tu_opinion_aparece_en')); ?></p>
     </header>
 
     <ul class="resenas-cliente__lista">
@@ -66,9 +66,9 @@ require __DIR__ . '/../general/header.php';
                     </fieldset>
 
                     <div class="campo">
-                        <label class="campo__etiqueta" for="comentario-<?php echo $producto['id']; ?>">Comentario <span class="campo__nota">(opcional)</span></label>
+                        <label class="campo__etiqueta" for="comentario-<?php echo $producto['id']; ?>"><?php echo e(t('res.comentario')); ?> <span class="campo__nota"><?php echo e(t('comun.opcional')); ?></span></label>
                         <textarea class="campo__entrada" id="comentario-<?php echo $producto['id']; ?>" name="comentario" rows="2" maxlength="500"
-                                  placeholder="¿Qué te gustó? ¿Llegó bien?"><?php echo e($producto['comentario']); ?></textarea>
+                                  placeholder="<?php echo e(t('res.que_te_gusto_llego')); ?>"><?php echo e($producto['comentario']); ?></textarea>
                     </div>
 
                     <button class="btn btn--primario btn--sm" type="submit">

@@ -189,4 +189,14 @@ class ProductoRepository extends Repository
     {
         return $this->consultar('CALL sp_resena_listar_por_emprendimiento(?, ?)', [$idEmprendimiento, $limite]);
     }
+
+    /**
+     * Cifras públicas del sitio: emprendimientos aprobados y provincias donde están.
+     *
+     * @return array|null ['emprendimientos', 'provincias']
+     */
+    public function cifrasSitio()
+    {
+        return $this->consultarUno('CALL sp_sitio_cifras()');
+    }
 }

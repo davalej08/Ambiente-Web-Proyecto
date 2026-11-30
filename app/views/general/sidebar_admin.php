@@ -23,15 +23,15 @@ if (!isset($admin)) {
 }
 
 $enlacesPanel = [
-    'inicio'          => ['texto' => 'Inicio',                     'icono' => 'cuadricula', 'url' => ruta('admin/dashboard')],
-    'solicitudes'     => ['texto' => 'Emprendimientos Pendientes', 'icono' => 'reloj',      'url' => ruta('admin/solicitudes')],
-    'emprendimientos' => ['texto' => 'Emprendimientos Activos',    'icono' => 'tienda',     'url' => ruta('admin/emprendimientos')],
-    'categorias'      => ['texto' => 'Categorías',                 'icono' => 'filtros',    'url' => ruta('admin/categorias')],
-    'usuarios'        => ['texto' => 'Usuarios',                   'icono' => 'usuario',    'url' => ruta('admin/usuarios')],
-    'reportes'        => ['texto' => 'Reportes Generales',         'icono' => 'grafico',    'url' => ruta('admin/reportes')],
+    'inicio'          => ['texto' => t('portal.a_inicio'),                     'icono' => 'cuadricula', 'url' => ruta('admin/dashboard')],
+    'solicitudes'     => ['texto' => t('portal.a_solicitudes'), 'icono' => 'reloj',      'url' => ruta('admin/solicitudes')],
+    'emprendimientos' => ['texto' => t('portal.a_emprendimientos'),    'icono' => 'tienda',     'url' => ruta('admin/emprendimientos')],
+    'categorias'      => ['texto' => t('portal.a_categorias'),                 'icono' => 'filtros',    'url' => ruta('admin/categorias')],
+    'usuarios'        => ['texto' => t('portal.a_usuarios'),                   'icono' => 'usuario',    'url' => ruta('admin/usuarios')],
+    'reportes'        => ['texto' => t('portal.a_reportes'),         'icono' => 'grafico',    'url' => ruta('admin/reportes')],
 ];
 ?>
-<aside class="panel__lateral" aria-label="Menú del panel de administración">
+<aside class="panel__lateral" aria-label="<?php echo e(t('portal.menu_admin')); ?>">
     <a class="panel__marca" href="<?php echo e(ruta('admin/dashboard')); ?>">
         <span class="panel__marca-icono"><?php echo icono('tienda'); ?></span>
         <span>
@@ -64,7 +64,7 @@ $enlacesPanel = [
             <strong><?php echo e($admin['nombre']); ?></strong>
             <small><?php echo e($admin['correo']); ?></small>
         </span>
-        <a class="panel__boton-icono" href="<?php echo e(ruta('auth/logout')); ?>" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <a class="panel__boton-icono" href="<?php echo e(ruta('auth/logout')); ?>" aria-label="<?php echo e(t('nav.salir')); ?>" title="<?php echo e(t('nav.salir')); ?>">
             <?php echo icono('salir'); ?>
         </a>
     </div>
