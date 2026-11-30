@@ -24,10 +24,10 @@ if (!isset($mensaje) && isset($_SESSION['mensaje'])) {
 
 // Ícono y título de cada tipo de mensaje
 $tiposMensaje = [
-    'exito' => ['icono' => 'check',  'titulo' => '¡Listo!'],
-    'error' => ['icono' => 'alerta', 'titulo' => 'Algo salió mal'],
-    'aviso' => ['icono' => 'alerta', 'titulo' => 'Atención'],
-    'info'  => ['icono' => 'info',   'titulo' => 'Para tu información'],
+    'exito' => ['icono' => 'check',  'titulo' => t('msg.titulo_exito')],
+    'error' => ['icono' => 'alerta', 'titulo' => t('msg.titulo_error')],
+    'aviso' => ['icono' => 'alerta', 'titulo' => t('msg.titulo_aviso')],
+    'info'  => ['icono' => 'info',   'titulo' => t('msg.titulo_info')],
 ];
 ?>
 <?php if (!empty($mensaje['texto'])): ?>

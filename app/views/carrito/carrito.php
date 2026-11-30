@@ -86,9 +86,9 @@ $totalPagar = $subtotal + $costoEnvio;
 $numeroSinpe = count($grupos) > 0 ? $grupos[0]['sinpe'] : '';
 
 $metodosPago = [
-    'sinpe'    => ['texto' => 'SINPE Móvil inmediato',    'icono' => 'celular',  'nota' => 'Recomendado'],
-    'tarjeta'  => ['texto' => 'Tarjeta débito / crédito', 'icono' => 'tarjeta',  'nota' => 'Visa / MC'],
-    'efectivo' => ['texto' => 'Efectivo contra entrega',  'icono' => 'efectivo', 'nota' => 'Solo GAM'],
+    'sinpe'    => ['texto' => t('car.pago_sinpe'),    'icono' => 'celular',  'nota' => t('car.nota_recomendado')],
+    'tarjeta'  => ['texto' => t('car.pago_tarjeta'),  'icono' => 'tarjeta',  'nota' => 'Visa / MC'],
+    'efectivo' => ['texto' => t('car.pago_efectivo'), 'icono' => 'efectivo', 'nota' => t('car.nota_solo_gam')],
 ];
 $pagoActual = isset($datosEntrega['pago']) ? $datosEntrega['pago'] : 'sinpe';
 
@@ -98,17 +98,17 @@ require __DIR__ . '/../general/header.php';
 <main id="contenido" class="contenedor carrito">
 
     <header class="encabezado-pagina carrito__encabezado">
-        <span class="pill">Compra solidaria costarricense <span class="separador">•</span> 100% directa</span>
-        <h1 class="titulo-pagina">Tu carrito de compras</h1>
-        <p class="texto-guia">Comprás directo al artesano y productor local. 0% de comisiones abusivas para las familias creadoras.</p>
+        <span class="pill"><?php echo e(t('car.compra_solidaria_costarricense')); ?> <span class="separador">•</span> <?php echo e(t('car.100_directa')); ?></span>
+        <h1 class="titulo-pagina"><?php echo e(t('car.tu_carrito_de_compras')); ?></h1>
+        <p class="texto-guia"><?php echo e(t('car.compras_directo_al_artesano')); ?></p>
     </header>
 
     <?php if (count($grupos) === 0): ?>
         <section class="tarjeta carrito-vacio">
             <?php echo icono('carrito'); ?>
-            <h2 class="titulo-seccion">Tu carrito está vacío</h2>
-            <p class="texto-guia">Explorá el directorio y agregá productos hechos por emprendedores ticos.</p>
-            <a class="btn btn--oscuro" href="<?php echo e(ruta('catalogo')); ?>">Explorar el catálogo <?php echo icono('flecha'); ?></a>
+            <h2 class="titulo-seccion"><?php echo e(t('car.tu_carrito_esta_vacio')); ?></h2>
+            <p class="texto-guia"><?php echo e(t('car.explora_el_directorio_y')); ?></p>
+            <a class="btn btn--oscuro" href="<?php echo e(ruta('catalogo')); ?>"><?php echo e(t('comun.explorar_el_catalogo')); ?> <?php echo icono('flecha'); ?></a>
         </section>
     <?php else: ?>
 
@@ -121,8 +121,8 @@ require __DIR__ . '/../general/header.php';
                 <div class="aviso-vitrinas">
                     <span class="aviso-vitrinas__icono"><?php echo icono('trato'); ?></span>
                     <p>
-                        <strong>Estás comprando en <span id="cantidadVitrinas"><?php echo count($grupos); ?></span> vitrinas comunitarias</strong>
-                        Los productos se empacan en sus talleres de origen. Coordinamos un solo despacho unificado a través de Correos de Costa Rica.
+                        <strong><?php echo e(t('car.estas_comprando_en')); ?> <span id="cantidadVitrinas"><?php echo count($grupos); ?></span> <?php echo e(t('car.vitrinas_comunitarias')); ?></strong>
+                        <?php echo e(t('car.los_productos_se_empacan')); ?>
                     </p>
                 </div>
 
@@ -135,7 +135,7 @@ require __DIR__ . '/../general/header.php';
                                 <h2 id="vitrina-<?php echo (int) $grupo['id']; ?>"><?php echo e($grupo['nombre']); ?> <?php echo icono('verificado'); ?></h2>
                                 <p><?php echo icono('ubicacion'); ?> <?php echo e($grupo['ubicacion']); ?> <span class="separador">•</span> <?php echo e($grupo['dueno']); ?></p>
                             </div>
-                            <span class="insignia vitrina__conteo"><?php echo count($grupo['productos']); ?> artículos</span>
+                            <span class="insignia vitrina__conteo"><?php echo count($grupo['productos']); ?> <?php echo e(t('car.articulos')); ?></span>
                         </header>
 
                         <ul class="vitrina__productos">
@@ -154,27 +154,27 @@ require __DIR__ . '/../general/header.php';
                                     </div>
 
                                     <div class="cantidad" role="group" aria-label="Cantidad de <?php echo e($item['nombre']); ?>">
-                                        <button class="cantidad__boton" type="button" data-cambio="-1" aria-label="Restar uno"><?php echo icono('menos'); ?></button>
+                                        <button class="cantidad__boton" type="button" data-cambio="-1" aria-label="<?php echo e(t('car.restar_uno')); ?>"><?php echo icono('menos'); ?></button>
                                         <input class="cantidad__entrada" type="number" name="cantidades[<?php echo (int) $item['id']; ?>]"
                                                value="<?php echo (int) $item['cantidad']; ?>" min="1" max="99" inputmode="numeric"
-                                               aria-label="Cantidad">
-                                        <button class="cantidad__boton" type="button" data-cambio="1" aria-label="Sumar uno"><?php echo icono('sumar'); ?></button>
+                                               aria-label="<?php echo e(t('car.cantidad')); ?>">
+                                        <button class="cantidad__boton" type="button" data-cambio="1" aria-label="<?php echo e(t('car.sumar_uno')); ?>"><?php echo icono('sumar'); ?></button>
                                     </div>
 
                                     <p class="item-carrito__subtotal"><?php echo colones($item['precio'] * $item['cantidad']); ?></p>
 
                                     <button class="item-carrito__quitar" type="button" data-id="<?php echo (int) $item['id']; ?>"
                                             aria-label="Quitar <?php echo e($item['nombre']); ?> del carrito">
-                                        <?php echo icono('basura'); ?> Quitar
+                                        <?php echo icono('basura'); ?> <?php echo e(t('car.quitar')); ?>
                                     </button>
                                 </li>
                             <?php endforeach; ?>
                         </ul>
 
                         <div class="vitrina__mensaje">
-                            <label for="mensaje-<?php echo (int) $grupo['id']; ?>"><?php echo icono('lapiz'); ?> Mensaje para <?php echo e($grupo['nombre']); ?> (opcional)</label>
+                            <label for="mensaje-<?php echo (int) $grupo['id']; ?>"><?php echo icono('lapiz'); ?> <?php echo e(t('car.mensaje_para')); ?> <?php echo e($grupo['nombre']); ?> <?php echo e(t('comun.opcional')); ?></label>
                             <input class="campo__entrada" type="text" id="mensaje-<?php echo (int) $grupo['id']; ?>" name="mensajes[<?php echo (int) $grupo['id']; ?>]"
-                                   maxlength="200" placeholder="Ej: 'Favor moler para chorreador fino' o una dedicatoria de regalo…">
+                                   maxlength="200" placeholder="<?php echo e(t('car.ej_favor_moler_para')); ?>">
                         </div>
                     </section>
                 <?php endforeach; ?>
@@ -184,21 +184,21 @@ require __DIR__ . '/../general/header.php';
                     <header class="entrega__cabecera">
                         <span class="entrega__icono"><?php echo icono('camion'); ?></span>
                         <div>
-                            <h2 id="tituloEntrega">Datos de entrega en Costa Rica</h2>
-                            <p>Enviamos directo a tu casa u oficina mediante Correos de Costa Rica.</p>
+                            <h2 id="tituloEntrega"><?php echo e(t('car.datos_de_entrega_en')); ?></h2>
+                            <p><?php echo e(t('car.enviamos_directo_a_tu')); ?></p>
                         </div>
                     </header>
 
                     <div class="entrega__campos">
                         <div class="campo <?php echo claseError($errores, 'nombre'); ?>" id="campo-nombre">
-                            <label class="campo__etiqueta" for="nombre">Nombre y apellidos *</label>
+                            <label class="campo__etiqueta" for="nombre"><?php echo e(t('car.nombre_y_apellidos')); ?></label>
                             <input class="campo__entrada" type="text" id="nombre" name="nombre" autocomplete="name"
-                                   value="<?php echo e(valor($datosEntrega, 'nombre', '')); ?>" placeholder="Ej: Mariana Solano Vargas">
+                                   value="<?php echo e(valor($datosEntrega, 'nombre', '')); ?>" placeholder="<?php echo e(t('car.ej_mariana_solano_vargas')); ?>">
                             <p class="campo__error"><?php echo e(valor($errores, 'nombre', 'Escribí tu nombre completo.')); ?></p>
                         </div>
 
                         <div class="campo <?php echo claseError($errores, 'telefono'); ?>" id="campo-telefono">
-                            <label class="campo__etiqueta" for="telefono">Teléfono (WhatsApp / SINPE) *</label>
+                            <label class="campo__etiqueta" for="telefono"><?php echo e(t('car.telefono_whatsapp_sinpe')); ?></label>
                             <div class="campo__grupo">
                                 <span class="campo__prefijo">+506</span>
                                 <input class="campo__entrada" type="tel" id="telefono" name="telefono" maxlength="9" inputmode="numeric" autocomplete="tel-national"
@@ -213,9 +213,9 @@ require __DIR__ . '/../general/header.php';
                         </div>
 
                         <div class="campo entrega__ancho <?php echo claseError($errores, 'direccion'); ?>" id="campo-direccion">
-                            <label class="campo__etiqueta" for="direccion">Dirección exacta con señas ticas *</label>
+                            <label class="campo__etiqueta" for="direccion"><?php echo e(t('car.direccion_exacta_con_senas')); ?></label>
                             <textarea class="campo__entrada" id="direccion" name="direccion" rows="2" maxlength="300"
-                                      placeholder="Ej: De la iglesia de Granadilla 200 m este y 50 m norte, casa #14, portón negro."><?php echo e(valor($datosEntrega, 'direccion', '')); ?></textarea>
+                                      placeholder="<?php echo e(t('car.ej_de_la_iglesia')); ?>"><?php echo e(valor($datosEntrega, 'direccion', '')); ?></textarea>
                             <p class="campo__error"><?php echo e(valor($errores, 'direccion', 'Escribí la dirección exacta (al menos 15 caracteres).')); ?></p>
                         </div>
                     </div>
@@ -223,8 +223,8 @@ require __DIR__ . '/../general/header.php';
                     <div class="envio-opcion">
                         <?php echo icono('caja'); ?>
                         <div>
-                            <strong>Correos de Costa Rica (Pymexpress)</strong>
-                            <small>Tarifa plana solidaria con guía de rastreo. Entrega estimada en 24 a 48 horas hábiles.</small>
+                            <strong><?php echo e(t('car.correos_de_costa_rica')); ?></strong>
+                            <small><?php echo e(t('car.tarifa_plana_solidaria_con')); ?></small>
                         </div>
                         <span><?php echo colones($costoEnvio); ?></span>
                     </div>
@@ -234,23 +234,23 @@ require __DIR__ . '/../general/header.php';
             <!-- ===== Resumen ===== -->
             <aside class="resumen" aria-labelledby="tituloResumen">
                 <header class="resumen__cabecera">
-                    <h2 id="tituloResumen"><?php echo icono('recibo'); ?> Resumen del pedido</h2>
-                    <span class="resumen__conteo"><span id="conteoProductos"><?php echo (int) $totalProductos; ?></span> productos</span>
+                    <h2 id="tituloResumen"><?php echo icono('recibo'); ?> <?php echo e(t('car.resumen_del_pedido')); ?></h2>
+                    <span class="resumen__conteo"><span id="conteoProductos"><?php echo (int) $totalProductos; ?></span> <?php echo e(t('comun.productos')); ?></span>
                 </header>
 
                 <dl class="resumen__lineas">
-                    <div><dt>Subtotal (<span id="conteoUnidades"><?php echo (int) $totalUnidades; ?></span> unidades)</dt><dd id="montoSubtotal"><?php echo colones($subtotal); ?></dd></div>
-                    <div><dt>Envío Correos de CR</dt><dd><?php echo colones($costoEnvio); ?></dd></div>
-                    <div class="resumen__comision"><dt><?php echo icono('trato'); ?> Comisión Ventica (0%)</dt><dd>₡0 gratis</dd></div>
+                    <div><dt><?php echo e(t('car.subtotal')); ?><span id="conteoUnidades"><?php echo (int) $totalUnidades; ?></span> <?php echo e(t('car.unidades')); ?></dt><dd id="montoSubtotal"><?php echo colones($subtotal); ?></dd></div>
+                    <div><dt><?php echo e(t('comun.envio_correos_de_cr')); ?></dt><dd><?php echo colones($costoEnvio); ?></dd></div>
+                    <div class="resumen__comision"><dt><?php echo icono('trato'); ?> <?php echo e(t('car.comision_ventica_0')); ?></dt><dd><?php echo e(t('car.0_gratis')); ?></dd></div>
                 </dl>
 
                 <div class="resumen__total">
-                    <p>Total a pagar <small>Incluye IVA y garantía comunitaria</small></p>
+                    <p><?php echo e(t('car.total_a_pagar')); ?> <small><?php echo e(t('car.incluye_iva_y_garantia')); ?></small></p>
                     <strong id="montoTotal"><?php echo colones($totalPagar); ?></strong>
                 </div>
 
                 <fieldset class="pagos">
-                    <legend>Elegí tu forma de pago:</legend>
+                    <legend><?php echo e(t('car.elegi_tu_forma_de')); ?></legend>
                     <?php foreach ($metodosPago as $clave => $metodo): ?>
                         <label class="pago <?php echo $pagoActual === $clave ? 'es-marcado' : ''; ?>">
                             <input type="radio" name="pago" value="<?php echo e($clave); ?>" <?php echo $pagoActual === $clave ? 'checked' : ''; ?>>
@@ -262,21 +262,21 @@ require __DIR__ . '/../general/header.php';
                         <?php if ($clave === 'sinpe'): ?>
                             <div class="pago__detalle" id="detalleSinpe" <?php echo $pagoActual === 'sinpe' ? '' : 'hidden'; ?>>
                                 <?php if (count($grupos) > 1): ?>
-                                    <p>Tu pedido es de <?php echo count($grupos); ?> emprendimientos. Al confirmar te mostramos el número SINPE y el monto de cada uno. Este es el primero:</p>
+                                    <p><?php echo e(t('car.tu_pedido_es_de')); ?> <?php echo count($grupos); ?> <?php echo e(t('car.emprendimientos_al_confirmar_te')); ?></p>
                                 <?php else: ?>
-                                    <p>Transferí sin comisiones al número del emprendimiento:</p>
+                                    <p><?php echo e(t('car.transferi_sin_comisiones_al')); ?></p>
                                 <?php endif; ?>
                                 <div class="sinpe-numero">
                                     <span>
                                         <strong id="numeroSinpe">+506 <?php echo e($numeroSinpe); ?></strong>
-                                        <small>A nombre de <?php echo e($grupos[0]['nombre']); ?></small>
+                                        <small><?php echo e(t('comun.a_nombre_de')); ?> <?php echo e($grupos[0]['nombre']); ?></small>
                                     </span>
-                                    <button class="btn btn--sm btn--oscuro" type="button" id="copiarSinpe" data-numero="<?php echo e($numeroSinpe); ?>"><?php echo icono('copiar'); ?> Copiar</button>
+                                    <button class="btn btn--sm btn--oscuro" type="button" id="copiarSinpe" data-numero="<?php echo e($numeroSinpe); ?>"><?php echo icono('copiar'); ?> <?php echo e(t('car.copiar')); ?></button>
                                 </div>
                                 <div class="campo" id="campo-comprobante">
-                                    <label class="oculto-visual" for="comprobante">Número de comprobante SINPE (opcional)</label>
-                                    <input class="campo__entrada" type="text" id="comprobante" name="comprobante" maxlength="30" placeholder="Comprobante (opcional: también podés pagar después)">
-                                    <p class="campo__error">El comprobante debe tener al menos 4 caracteres.</p>
+                                    <label class="oculto-visual" for="comprobante"><?php echo e(t('car.numero_de_comprobante_sinpe')); ?></label>
+                                    <input class="campo__entrada" type="text" id="comprobante" name="comprobante" maxlength="30" placeholder="<?php echo e(t('car.comprobante_opcional_tambien_podes')); ?>">
+                                    <p class="campo__error"><?php echo e(t('car.el_comprobante_debe_tener')); ?></p>
                                 </div>
                             </div>
                         <?php endif; ?>
@@ -284,13 +284,13 @@ require __DIR__ . '/../general/header.php';
                 </fieldset>
 
                 <button class="btn btn--primario btn--bloque btn--lg resumen__pagar" type="submit" id="botonPagar">
-                    <span id="textoPagar">Confirmar y pagar <?php echo colones($totalPagar); ?> con SINPE</span> <?php echo icono('flecha'); ?>
+                    <span id="textoPagar"><?php echo e(t('car.confirmar_y_pagar')); ?> <?php echo colones($totalPagar); ?> <?php echo e(t('car.con_sinpe')); ?></span> <?php echo icono('flecha'); ?>
                 </button>
 
                 <ul class="resumen__garantias">
-                    <li><?php echo icono('escudo'); ?> Compra 100% protegida por el sello Ventica</li>
-                    <li><?php echo icono('camion'); ?> Envíos asegurados por Correos de Costa Rica</li>
-                    <li><?php echo icono('mensaje'); ?> Soporte tico inmediato por WhatsApp</li>
+                    <li><?php echo icono('escudo'); ?> <?php echo e(t('car.compra_100_protegida_por')); ?></li>
+                    <li><?php echo icono('camion'); ?> <?php echo e(t('car.envios_asegurados_por_correos')); ?></li>
+                    <li><?php echo icono('mensaje'); ?> <?php echo e(t('car.soporte_tico_inmediato_por')); ?></li>
                 </ul>
             </aside>
         </form>
@@ -304,9 +304,9 @@ require __DIR__ . '/../general/header.php';
         <!-- Se muestra con JavaScript si la persona quita todos los productos -->
         <section class="tarjeta carrito-vacio" id="carritoVacio" hidden>
             <?php echo icono('carrito'); ?>
-            <h2 class="titulo-seccion">Tu carrito está vacío</h2>
-            <p class="texto-guia">Explorá el directorio y agregá productos hechos por emprendedores ticos.</p>
-            <a class="btn btn--oscuro" href="<?php echo e(ruta('catalogo')); ?>">Explorar el catálogo <?php echo icono('flecha'); ?></a>
+            <h2 class="titulo-seccion"><?php echo e(t('car.tu_carrito_esta_vacio')); ?></h2>
+            <p class="texto-guia"><?php echo e(t('car.explora_el_directorio_y')); ?></p>
+            <a class="btn btn--oscuro" href="<?php echo e(ruta('catalogo')); ?>"><?php echo e(t('comun.explorar_el_catalogo')); ?> <?php echo icono('flecha'); ?></a>
         </section>
     <?php endif; ?>
 
@@ -315,10 +315,10 @@ require __DIR__ . '/../general/header.php';
         <section class="recomendados" aria-labelledby="tituloRecomendados">
             <div class="recomendados__cabecera">
                 <div>
-                    <p class="sobretitulo"><?php echo icono('destellos'); ?> Complementos recomendados</p>
-                    <h2 class="titulo-seccion" id="tituloRecomendados">Otros compradores también agregaron</h2>
+                    <p class="sobretitulo"><?php echo icono('destellos'); ?> <?php echo e(t('car.complementos_recomendados')); ?></p>
+                    <h2 class="titulo-seccion" id="tituloRecomendados"><?php echo e(t('car.otros_compradores_tambien_agregaron')); ?></h2>
                 </div>
-                <a href="<?php echo e(ruta('catalogo')); ?>">Explorar todo el catálogo <?php echo icono('flecha'); ?></a>
+                <a href="<?php echo e(ruta('catalogo')); ?>"><?php echo e(t('car.explorar_todo_el_catalogo')); ?> <?php echo icono('flecha'); ?></a>
             </div>
 
             <ul class="recomendados__lista">
@@ -336,7 +336,7 @@ require __DIR__ . '/../general/header.php';
                             <input type="hidden" name="csrf_token" value="<?php echo e(valor($_SESSION, 'csrf_token', '')); ?>">
                             <input type="hidden" name="id_producto" value="<?php echo (int) $sugerido['id']; ?>">
                             <input type="hidden" name="cantidad" value="1">
-                            <button class="btn btn--oscuro btn--sm btn--bloque" type="submit"><?php echo icono('carrito'); ?> Agregar al carrito</button>
+                            <button class="btn btn--oscuro btn--sm btn--bloque" type="submit"><?php echo icono('carrito'); ?> <?php echo e(t('car.agregar_al_carrito')); ?></button>
                         </form>
                     </li>
                 <?php endforeach; ?>

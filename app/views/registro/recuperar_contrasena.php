@@ -59,31 +59,30 @@ require __DIR__ . '/../general/header.php';
         <?php if ($enviado): ?>
             <!-- Estado: correo enviado -->
             <span class="acceso-centrado__icono acceso-centrado__icono--exito"><?php echo icono('correo'); ?></span>
-            <h1 class="acceso__titulo-form" id="tituloRecuperar">Revisá tu correo</h1>
+            <h1 class="acceso__titulo-form" id="tituloRecuperar"><?php echo e(t('rec.revisa_tu_correo')); ?></h1>
             <p class="texto-guia">
-                Si <strong><?php echo e(valor($datos, 'correo', 'tu correo')); ?></strong> está registrado en Ventica,
-                te enviamos un enlace para crear una contraseña nueva. El enlace vence en 1 hora.
+                <?php echo e(t('rec.si')); ?> <strong><?php echo e(valor($datos, 'correo', 'tu correo')); ?></strong> <?php echo e(t('rec.esta_registrado_en_ventica')); ?>
             </p>
-            <p class="campo__nota">¿No te llegó? Revisá la carpeta de correo no deseado.</p>
+            <p class="campo__nota"><?php echo e(t('rec.no_te_llego_revisa')); ?></p>
 
             <?php if ($enlaceDemo !== ''): ?>
                 <!-- Solo en modo de prueba: el correo se guardó en storage/correos/ en vez de enviarse -->
                 <div class="mensaje mensaje--info aviso-demo">
                     <?php echo icono('info'); ?>
-                    <p><strong>Modo de prueba:</strong> todavía no hay servidor de correo, así que te dejamos el enlace aquí.
-                        <a href="<?php echo e($enlaceDemo); ?>">Crear contraseña nueva</a></p>
+                    <p><strong><?php echo e(t('rec.modo_de_prueba')); ?></strong> <?php echo e(t('rec.todavia_no_hay_servidor')); ?>
+                        <a href="<?php echo e($enlaceDemo); ?>"><?php echo e(t('rec.crear_contrasena_nueva')); ?></a></p>
                 </div>
             <?php endif; ?>
             <div class="acceso-centrado__acciones">
-                <a class="btn btn--primario btn--bloque" href="<?php echo e(ruta('auth/login')); ?>">Volver a iniciar sesión</a>
-                <a class="btn btn--texto" href="<?php echo e(ruta('auth/recuperar')); ?>">Usar otro correo</a>
+                <a class="btn btn--primario btn--bloque" href="<?php echo e(ruta('auth/login')); ?>"><?php echo e(t('rec.volver_a_iniciar_sesion')); ?></a>
+                <a class="btn btn--texto" href="<?php echo e(ruta('auth/recuperar')); ?>"><?php echo e(t('rec.usar_otro_correo')); ?></a>
             </div>
 
         <?php else: ?>
             <!-- Estado: formulario -->
             <span class="acceso-centrado__icono"><?php echo icono('candado'); ?></span>
-            <h1 class="acceso__titulo-form" id="tituloRecuperar">¿Olvidaste tu contraseña?</h1>
-            <p class="texto-guia">Escribí el correo de tu cuenta y te enviamos un enlace para crear una nueva.</p>
+            <h1 class="acceso__titulo-form" id="tituloRecuperar"><?php echo e(t('rec.olvidaste_tu_contrasena')); ?></h1>
+            <p class="texto-guia"><?php echo e(t('rec.escribi_el_correo_de')); ?></p>
 
             <?php if (!empty($errores['general'])): ?>
                 <div class="mensaje mensaje--error" role="alert">
@@ -96,10 +95,10 @@ require __DIR__ . '/../general/header.php';
                 <input type="hidden" name="csrf_token" value="<?php echo e(valor($_SESSION, 'csrf_token', '')); ?>">
 
                 <div id="campo-correo" class="campo <?php echo claseError($errores, 'correo'); ?>">
-                    <label class="campo__etiqueta" for="correo">Correo electrónico</label>
+                    <label class="campo__etiqueta" for="correo"><?php echo e(t('rec.correo_electronico')); ?></label>
                     <div class="campo__control">
                         <input class="campo__entrada" id="correo" name="correo" type="email"
-                               placeholder="mariana@ejemplo.cr" autocomplete="email" required
+                               placeholder="<?php echo e(t('rec.mariana_ejemplo_cr')); ?>" autocomplete="email" required
                                value="<?php echo e(valor($datos, 'correo', '')); ?>" aria-describedby="correoError">
                         <?php echo icono('correo', 'campo__icono'); ?>
                     </div>
@@ -107,17 +106,17 @@ require __DIR__ . '/../general/header.php';
                 </div>
 
                 <button class="btn btn--primario btn--lg btn--bloque" type="submit">
-                    Enviar enlace <?php echo icono('flecha'); ?>
+                    <?php echo e(t('rec.enviar_enlace')); ?> <?php echo icono('flecha'); ?>
                 </button>
             </form>
 
             <p class="acceso-centrado__volver">
-                <a href="<?php echo e(ruta('auth/login')); ?>"><?php echo icono('izquierda'); ?> Volver a iniciar sesión</a>
+                <a href="<?php echo e(ruta('auth/login')); ?>"><?php echo icono('izquierda'); ?> <?php echo e(t('rec.volver_a_iniciar_sesion')); ?></a>
             </p>
         <?php endif; ?>
     </section>
 
-    <p class="acceso-centrado__pie"><?php echo icono('escudo'); ?> Acceso protegido · Ventica Costa Rica</p>
+    <p class="acceso-centrado__pie"><?php echo icono('escudo'); ?> <?php echo e(t('rec.acceso_protegido_ventica_costa')); ?></p>
 </main>
 
 <?php require __DIR__ . '/../general/footer.php'; ?>

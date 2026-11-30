@@ -67,14 +67,16 @@ function recalcular() {
     document.getElementById("conteoProductos").textContent = items.length;
     document.getElementById("cantidadVitrinas").textContent = document.getElementsByClassName("vitrina").length;
 
-    // Texto del botón según la forma de pago
-    let textoPago = "con SINPE";
+    // Texto del botón según la forma de pago y el idioma de la página (HU-08)
+    const enIngles = document.documentElement.lang === "en";
+    let textoPago = enIngles ? "with SINPE" : "con SINPE";
     if (pagoEscogido() === "tarjeta") {
-        textoPago = "con tarjeta";
+        textoPago = enIngles ? "by card" : "con tarjeta";
     } else if (pagoEscogido() === "efectivo") {
-        textoPago = "contra entrega";
+        textoPago = enIngles ? "on delivery" : "contra entrega";
     }
-    document.getElementById("textoPagar").textContent = "Confirmar y pagar " + formatoColones(total) + " " + textoPago;
+    const textoConfirmar = enIngles ? "Confirm and pay " : "Confirmar y pagar ";
+    document.getElementById("textoPagar").textContent = textoConfirmar + formatoColones(total) + " " + textoPago;
 }
 
 if (formCarrito) {
@@ -159,7 +161,11 @@ if (formCarrito) {
     botonCopiar.addEventListener("click", function () {
         const numero = botonCopiar.getAttribute("data-numero");
         navigator.clipboard.writeText(numero);
-        alert("Número SINPE copiado: " + numero);
+        if (document.documentElement.lang === "en") {
+            mostrarAviso("SINPE number copied: " + numero, "exito");
+        } else {
+            mostrarAviso("Número SINPE copiado: " + numero, "exito");
+        }
     });
 
     // ---------- 5. Validación antes de enviar ----------

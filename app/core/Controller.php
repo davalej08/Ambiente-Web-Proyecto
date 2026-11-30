@@ -130,8 +130,8 @@ class Controller
             http_response_code(403);
             $this->vista('general/error', [
                 'codigo'      => 403,
-                'tituloError' => 'Esta sección no es para tu tipo de cuenta',
-                'textoError'  => 'Ingresaste como ' . Sesion::rol() . '. Volvé al inicio para seguir navegando.',
+                'tituloError' => t('error.titulo_403'),
+                'textoError'  => t('error.texto_403_a') . ' ' . Sesion::rol() . '. ' . t('error.texto_403_b'),
             ]);
             exit;
         }
@@ -143,8 +143,8 @@ class Controller
         http_response_code(404);
         $this->vista('general/error', [
             'codigo'      => 404,
-            'tituloError' => 'No encontramos esta página',
-            'textoError'  => 'Puede que el enlace esté mal escrito o que la página ya no exista.',
+            'tituloError' => t('error.titulo_404'),
+            'textoError'  => t('error.texto_404'),
         ]);
     }
 
@@ -160,8 +160,8 @@ class Controller
 
         $this->vista('general/error', [
             'codigo'      => 500,
-            'tituloError' => 'Algo salió mal de nuestro lado',
-            'textoError'  => 'No pudimos conectar con la base de datos. Probá de nuevo en un momento.',
+            'tituloError' => t('error.titulo_500'),
+            'textoError'  => t('error.texto_500'),
             'detalle'     => $esLocal ? $detalle : '',
         ]);
     }

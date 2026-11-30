@@ -227,6 +227,11 @@
     text-align: center;
 }
 
+/* El atributo hidden debe ganarle al display:flex (si hay favoritos no se muestra el mensaje) */
+.perfil__vacio[hidden] {
+    display: none;
+}
+
 .perfil__vacio > .icono {
     width: 2rem;
     height: 2rem;

@@ -37,9 +37,19 @@ $totalCategorias = count($categorias);
 // Totales para las tarjetas de arriba 
 $totalProductos = 0;
 $totalMarcas    = 0;
+// Categoría con más productos (antes decía "Comida (+18%)" fijo)
+$categoriaMayor = '';
+$productosMayor = 0;
 for ($i = 0; $i < $totalCategorias; $i++) {
     $totalProductos = $totalProductos + $categorias[$i]['productos'];
     $totalMarcas    = $totalMarcas + $categorias[$i]['marcas'];
+    if ($categorias[$i]['productos'] > $productosMayor) {
+        $productosMayor = $categorias[$i]['productos'];
+        $categoriaMayor = $categorias[$i]['nombre'];
+    }
+}
+if (isset($cifras)) {
+    $totalMarcas = $cifras['emprendimientos'];
 }
 
 require __DIR__ . '/../general/header.php';
@@ -79,7 +89,7 @@ require __DIR__ . '/../general/header.php';
                 </li>
                 <li class="ad-indicador">
                     <span class="ad-indicador__icono"><?php echo icono('tendencia'); ?></span>
-                    <span><small>Mayor Crecimiento</small><strong>Comida (+18%)</strong></span>
+                    <span><small>Con más productos</small><strong><?php echo $categoriaMayor !== '' ? e($categoriaMayor) . ' (' . (int) $productosMayor . ')' : '—'; ?></strong></span>
                 </li>
             </ul>
 

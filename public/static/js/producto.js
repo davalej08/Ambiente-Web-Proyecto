@@ -56,13 +56,14 @@ const corazones = document.getElementsByClassName("producto__favorito");
 for (let i = 0; i < corazones.length; i++) {
     corazones[i].addEventListener("click", function () {
         const boton = corazones[i];
+        const enIngles = document.documentElement.lang === "en";
 
         if (boton.getAttribute("aria-pressed") === "true") {
             boton.setAttribute("aria-pressed", "false");
-            boton.setAttribute("aria-label", "Agregar a favoritos");
+            boton.setAttribute("aria-label", enIngles ? "Add to favorites" : "Agregar a favoritos");
         } else {
             boton.setAttribute("aria-pressed", "true");
-            boton.setAttribute("aria-label", "Quitar de favoritos");
+            boton.setAttribute("aria-label", enIngles ? "Remove from favorites" : "Quitar de favoritos");
         }
     });
 }
@@ -111,6 +112,10 @@ const botonCompartir = document.getElementById("compartirVitrina");
 if (botonCompartir) {
     botonCompartir.addEventListener("click", function () {
         navigator.clipboard.writeText(window.location.href);
-        alert("Enlace de la vitrina copiado. ¡Ya lo podés compartir!");
+        if (document.documentElement.lang === "en") {
+            mostrarAviso("Storefront link copied. You can share it now!", "exito");
+        } else {
+            mostrarAviso("Enlace de la vitrina copiado. ¡Ya lo podés compartir!", "exito");
+        }
     });
 }

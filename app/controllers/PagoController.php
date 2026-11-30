@@ -26,11 +26,11 @@ class PagoController extends Controller
         // Para comprar hay que tener cuenta de cliente
         if (Sesion::usuario() === null) {
             $_SESSION['volver_a'] = ruta('carrito');
-            Sesion::mensaje('info', 'Iniciá sesión o creá tu cuenta para confirmar el pedido. Tu carrito se guarda.');
+            Sesion::mensaje('info', t('msg.login_pedido'));
             $this->redirigir('auth/login');
         }
         if (Sesion::rol() !== ROL_CLIENTE) {
-            Sesion::mensaje('aviso', 'Las compras se hacen con una cuenta de cliente.');
+            Sesion::mensaje('aviso', t('msg.compras_cliente'));
             $this->redirigir('carrito');
         }
 
@@ -40,7 +40,7 @@ class PagoController extends Controller
         $contenido = $carrito->contenido();
 
         if (count($contenido['grupos']) === 0) {
-            Sesion::mensaje('aviso', 'Tu carrito está vacío.');
+            Sesion::mensaje('aviso', t('msg.carrito_vacio'));
             $this->redirigir('carrito');
         }
 
@@ -59,7 +59,7 @@ class PagoController extends Controller
             // Se vuelve al carrito con los datos y los errores
             $_SESSION['datos_entrega'] = $datos;
             $_SESSION['errores_carrito'] = $errores;
-            Sesion::mensaje('error', 'Revisá los datos de entrega marcados en rojo.');
+            Sesion::mensaje('error', t('msg.revisa_entrega'));
             $this->redirigir('carrito');
         }
 

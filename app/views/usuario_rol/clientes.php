@@ -227,16 +227,8 @@ require __DIR__ . '/../general/header.php';
 
             <!-- Pie: cantidad y paginación -->
             <div class="ad-pie">
-                <p>Mostrando 1-<?php echo $totalUsuarios; ?> de <?php echo number_format($totales['todos'], 0, '.', ','); ?> usuarios registrados</p>
-                <nav class="ad-paginacion solo-pantalla" aria-label="Paginación">
-                    <a href="#" aria-label="Página anterior">‹</a>
-                    <a href="#" class="es-actual" aria-current="page">1</a>
-                    <a href="#">2</a>
-                    <a href="#">3</a>
-                    <span>…</span>
-                    <a href="#">809</a>
-                    <a href="#" aria-label="Página siguiente">›</a>
-                </nav>
+                <!-- Todas las filas están en la página; el buscador y las pestañas actualizan este contador -->
+                <p id="contadorFilas">Mostrando <?php echo $totalUsuarios; ?> de <?php echo $totalUsuarios; ?> usuarios</p>
             </div>
 
         </main>

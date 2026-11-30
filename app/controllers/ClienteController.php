@@ -77,7 +77,7 @@ class ClienteController extends Controller
         }
 
         Sesion::actualizarNombre(trim($datos['nombre'] . ' ' . $datos['primer_apellido'] . ' ' . $datos['segundo_apellido']));
-        Sesion::mensaje('exito', 'Tus datos se guardaron.');
+        Sesion::mensaje('exito', t('msg.datos_guardados'));
         $this->redirigir('usuario/perfil');
     }
 
@@ -88,7 +88,7 @@ class ClienteController extends Controller
 
         if (Sesion::rol() !== ROL_CLIENTE) {
             $_SESSION['volver_a'] = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : ruta('catalogo');
-            Sesion::mensaje('info', 'Iniciá sesión con tu cuenta de cliente para guardar favoritos.');
+            Sesion::mensaje('info', t('msg.login_favoritos'));
             $this->redirigir('auth/login');
         }
 
@@ -98,7 +98,7 @@ class ClienteController extends Controller
         }
 
         $quedoFavorito = $this->usuarios->alternarFavorito(Sesion::idUsuario(), $idProducto);
-        Sesion::mensaje('exito', $quedoFavorito ? 'Guardado en tus favoritos.' : 'Quitado de tus favoritos.');
+        Sesion::mensaje('exito', $quedoFavorito ? t('msg.favorito_guardado') : t('msg.favorito_quitado'));
         $this->volver('catalogo');
     }
 
@@ -109,7 +109,7 @@ class ClienteController extends Controller
         $this->validarCsrf('usuario/perfil');
 
         $this->usuarios->quitarFavorito(Sesion::idUsuario(), (int) $this->entrada('id_producto', '0'));
-        Sesion::mensaje('info', 'Quitamos el producto de tus favoritos.');
+        Sesion::mensaje('info', t('msg.favorito_quitado_lista'));
         $this->redirigir('usuario/perfil#favoritos');
     }
 
@@ -146,7 +146,7 @@ class ClienteController extends Controller
         if ($error !== '') {
             Sesion::mensaje('error', $error);
         } else {
-            Sesion::mensaje('exito', '¡Gracias! Tu reseña ayuda a otros a comprar local.');
+            Sesion::mensaje('exito', t('msg.resena_gracias'));
         }
         $this->redirigir('usuario/resenas?pedido=' . $idPedido);
     }

@@ -111,11 +111,12 @@ if (listaPedidos) {
                 pregunta = "¿Marcar como entregado el pedido de " + cliente + "?";
             }
 
-            // Si la persona cancela, no se envía. Si acepta, el formulario va a
-            // VendedorController y la página vuelve con el estado nuevo.
-            if (!confirm(pregunta)) {
-                evento.preventDefault();
-            }
+            // Primero se detiene el envío y se pregunta. Si la persona acepta, el formulario
+            // va a VendedorController y la página vuelve con el estado nuevo.
+            evento.preventDefault();
+            pedirConfirmacion(pregunta, function () {
+                form.submit();
+            });
         });
     }
 

@@ -187,7 +187,7 @@ class CarritoService
                 'nombre'   => $fila['nombre'],
                 'nota'     => mb_strlen($fila['descripcion']) > 90 ? mb_substr($fila['descripcion'], 0, 90) . '…' : $fila['descripcion'],
                 'etiqueta' => $fila['categoria'],
-                'detalle'  => $stock <= 5 ? 'Últimas ' . $stock . ' unidades' : 'Hecho a mano',
+                'detalle'  => $stock <= 5 ? t('vit.ultimas') . ' ' . $stock . ' ' . t('car.unidades_stock') : t('vit.hecho_a_mano'),
                 'precio'   => (float) $fila['precio'],
                 'cantidad' => $cantidad,
                 'stock'    => $stock,

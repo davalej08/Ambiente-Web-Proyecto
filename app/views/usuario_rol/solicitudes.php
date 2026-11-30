@@ -42,8 +42,12 @@ $totalNuevas   = 0;
 $totalObserv   = 0;
 $conSello      = 0;
 $provinciasUsadas = [];
+$diasEspera    = 0;
 
 for ($i = 0; $i < $totalFilas; $i++) {
+    if (isset($solicitudes[$i]['dias'])) {
+        $diasEspera = $diasEspera + $solicitudes[$i]['dias'];
+    }
     if ($solicitudes[$i]['tipo'] === 'nueva') {
         $totalNuevas++;
     } else {
@@ -58,6 +62,9 @@ for ($i = 0; $i < $totalFilas; $i++) {
 }
 
 $porcentajeSello = $totalFilas > 0 ? round($conSello * 100 / $totalFilas) : 0;
+
+// Promedio de días que llevan las solicitudes sin revisar (antes decía "26.4 hrs" fijo)
+$promedioEspera = $totalFilas > 0 ? round($diasEspera / $totalFilas, 1) : 0;
 
 require __DIR__ . '/../general/header.php';
 ?>
@@ -97,9 +104,9 @@ require __DIR__ . '/../general/header.php';
             <ul class="so-indicadores">
                 <li class="so-indicador">
                     <div>
-                        <small>Tiempo Promedio de Dictamen</small>
-                        <strong>26.4 hrs</strong>
-                        <p class="so-indicador__nota so-indicador__nota--exito"><?php echo icono('tendencia'); ?> 4h más rápido que el mes pasado</p>
+                        <small>Tiempo Promedio en Espera</small>
+                        <strong><?php echo $promedioEspera; ?> <?php echo $promedioEspera == 1 ? 'día' : 'días'; ?></strong>
+                        <p class="so-indicador__nota"><?php echo $totalFilas; ?> <?php echo $totalFilas === 1 ? 'solicitud' : 'solicitudes'; ?> por revisar</p>
                     </div>
                     <span class="so-indicador__icono so-indicador__icono--crema"><?php echo icono('reloj'); ?></span>
                 </li>

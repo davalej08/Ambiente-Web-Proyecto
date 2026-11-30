@@ -46,10 +46,13 @@ function resolverSolicitud(decision) {
     if (decision === "rechazar") {
         pregunta = "¿Rechazar la solicitud de " + nombre + "?";
     }
-    if (!window.confirm(pregunta)) {
-        return;
-    }
+    // Solo se envía si la persona acepta la pregunta
+    pedirConfirmacion(pregunta, function () {
+        enviarDictamen(decision, nombre);
+    });
+}
 
+function enviarDictamen(decision, nombre) {
     document.getElementById("decision").value = decision;
 
     if (!MODO_DEMO) {

@@ -293,6 +293,19 @@ BEGIN
     FROM FIDE_USUARIO_V;
 END$$
 
+-- Cifras públicas del sitio (portada, catálogo, inicio de sesión y registro):
+-- emprendimientos aprobados con cuenta activa y en cuántas provincias están
+DROP PROCEDURE IF EXISTS sp_sitio_cifras$$
+CREATE PROCEDURE sp_sitio_cifras()
+BEGIN
+    SELECT COUNT(*) AS emprendimientos,
+           COUNT(DISTINCT e.provincia) AS provincias
+    FROM FIDE_EMPRENDIMIENTO_V e
+    INNER JOIN FIDE_USUARIO_V u ON u.id_usuario = e.id_usuario
+    WHERE e.estado_verificacion = 'aprobado'
+      AND u.estado = 'activo';
+END$$
+
 -- ============================================================
 -- 3. EMPRENDIMIENTO
 -- ============================================================
@@ -502,7 +515,16 @@ BEGIN
            COUNT(p.id_producto) AS productos,
            COUNT(DISTINCT p.id_emprendimiento) AS marcas
     FROM FIDE_CATEGORIA_TB c
-    LEFT JOIN FIDE_PRODUCTO_V p ON p.id_categoria = c.ID_CATEGORIA AND p.estado <> 'inactivo'
+    -- Solo cuenta lo que el catálogo muestra: producto activo de un emprendimiento aprobado con usuario activo
+    LEFT JOIN (
+        SELECT pr.id_producto, pr.id_categoria, pr.id_emprendimiento
+        FROM FIDE_PRODUCTO_V pr
+        INNER JOIN FIDE_EMPRENDIMIENTO_V e ON e.id_emprendimiento = pr.id_emprendimiento
+        INNER JOIN FIDE_USUARIO_V u ON u.id_usuario = e.id_usuario
+        WHERE pr.estado = 'activo'
+          AND e.estado_verificacion = 'aprobado'
+          AND u.estado = 'activo'
+    ) p ON p.id_categoria = c.ID_CATEGORIA
     GROUP BY c.ID_CATEGORIA, c.NOMBRE_CATEGORIA, c.ICONO, c.DESCRIPCION, c.ES_ARTESANAL
     ORDER BY c.ID_CATEGORIA;
 END$$
